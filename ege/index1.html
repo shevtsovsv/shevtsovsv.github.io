@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Репетитор по информатике — подготовка к ЕГЭ | Шевцов Сергей</title>
+<meta name="description" content="Индивидуальная подготовка к ЕГЭ по информатике: разбор всех задач, домашка с автопроверкой кода, пробники каждые 3 недели. Первый урок бесплатно.">
+<meta name="theme-color" content="#204230">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="ЕГЭ по информатике на 80+ — индивидуально, онлайн">
+<meta property="og:description" content="Разбираем все задачи, а не натаскиваем на тесты. Домашка проверяется автоматически. Первый урок бесплатно.">
+<meta property="og:image" content="og.png">
+
+<style>
+  :root{
+    --ink:#0f172a;
+    --muted:#5b6478;
+    --line:#e6e9f0;
+    --bg:#ffffff;
+    --soft:#f6f7fb;
+    --brand:#1d5c43;
+    --brand-2:#2b7a58;
+    --cyan:#0891b2;
+    --ok:#0f9d58;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 12px 32px -12px rgba(16,24,40,.12);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+
+  .container{width:min(1120px,100% - 40px);margin-inline:auto}
+  .section{padding:72px 0}
+  .section--soft{background:var(--soft);border-block:1px solid var(--line)}
+
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+  h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800}
+  h2{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:750}
+  h3{font-size:1.075rem;font-weight:700}
+  p{margin:0}
+
+  .eyebrow{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--brand);margin-bottom:12px;
+  }
+  .section-head{max-width:720px;margin-bottom:36px}
+  .section-head p{color:var(--muted);margin-top:14px;font-size:1.06rem}
+  .lead{color:var(--muted);font-size:1.12rem;margin-top:20px}
+
+  /* ---------- header ---------- */
+  .header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header__inner{display:flex;align-items:center;gap:24px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em}
+  .logo__img{
+    width:38px;height:38px;border-radius:50%;display:block;flex:none;
+    box-shadow:0 2px 10px rgba(32,66,48,.18);
+  }
+  .logo__text small{display:block;font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  nav{margin-left:auto;display:flex;gap:26px}
+  nav a{
+    text-decoration:none;font-size:.92rem;font-weight:600;color:var(--muted);
+    transition:color .15s ease;
+  }
+  nav a:hover{color:var(--ink)}
+  .header .btn{padding:10px 18px;font-size:.92rem;flex:none}
+  @media (max-width:900px){nav{display:none}}
+  @media (max-width:640px){
+    .header .btn{display:none}
+    .header__inner{gap:12px;height:62px}
+    .logo__img{width:32px;height:32px}
+  }
+  @media (max-width:560px){
+    .hero__actions{gap:10px}
+    .hero__actions .btn{flex:1 1 100%}
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 24px;border-radius:12px;border:1px solid transparent;
+    font-family:inherit;font-size:1rem;font-weight:700;text-decoration:none;
+    cursor:pointer;white-space:nowrap;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn--primary{
+    color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    box-shadow:0 10px 24px -10px rgba(29,92,67,.75);
+  }
+  .btn--primary:hover{box-shadow:0 14px 30px -10px rgba(29,92,67,.9)}
+  .btn--ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn--ghost:hover{border-color:#c9cede;background:#fbfbfe}
+  .btn--block{width:100%}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid rgba(29,92,67,.35);outline-offset:2px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;padding:76px 0 64px;
+    background:
+      radial-gradient(900px 420px at 12% -10%,rgba(29,92,67,.13),transparent 60%),
+      radial-gradient(760px 380px at 92% 0%,rgba(8,145,178,.12),transparent 62%);
+  }
+  .hero__grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  @media (max-width:900px){.hero__grid{grid-template-columns:1fr;gap:40px}}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero__actions .btn{padding:13px 20px;font-size:.95rem}
+  .hero__note{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:var(--muted);font-size:.9rem}
+  .hero__note span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);font-size:.85rem;font-weight:600;color:#334155;
+  }
+  .chip b{color:var(--brand)}
+  .hero .chips{margin-top:0;margin-bottom:24px}
+
+  /* progress card */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .progress{padding:24px}
+  .progress__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .progress__title{font-weight:700;font-size:.98rem}
+  .progress__badge{
+    font-size:.75rem;font-weight:700;color:var(--ok);
+    background:rgba(15,157,88,.1);padding:4px 9px;border-radius:999px;
+  }
+  .progress__sub{color:var(--muted);font-size:.85rem}
+  .bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin-top:20px;padding-bottom:26px;position:relative}
+  .bars::after{
+    content:"";position:absolute;left:0;right:0;bottom:26px;height:1px;background:var(--line);
+  }
+  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;height:100%}
+  .bar__fill{
+    width:100%;border-radius:8px 8px 4px 4px;position:relative;
+    background:linear-gradient(180deg,#9fd8bb,#2b7a58);
+    transition:height .6s cubic-bezier(.2,.7,.3,1);
+  }
+  .bar:last-child .bar__fill{background:linear-gradient(180deg,#7bbf9c,#173f30)}
+  .bar__val{font-size:.82rem;font-weight:800;margin-bottom:7px}
+  .bar__label{
+    position:absolute;bottom:-26px;font-size:.72rem;color:var(--muted);white-space:nowrap;
+  }
+  .progress__foot{
+    display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;
+    border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);
+  }
+  .progress__foot b{color:var(--ink);display:block;font-size:.98rem}
+
+  /* ---------- cards / grids ---------- */
+  .grid{display:grid;gap:20px}
+  .grid--2{grid-template-columns:repeat(2,1fr)}
+  .grid--3{grid-template-columns:repeat(3,1fr)}
+  .grid--4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:960px){.grid--3,.grid--4{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:680px){.grid--2,.grid--3,.grid--4{grid-template-columns:1fr}}
+
+  .soft-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .soft-card p{color:var(--muted);margin-top:10px;font-size:.95rem}
+  .icon{
+    width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(29,92,67,.12),rgba(8,145,178,.12));
+    color:var(--brand);font-weight:800;margin-bottom:16px;
+  }
+
+  /* steps */
+  .steps{counter-reset:step;display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;padding:26px 22px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+  .step::before{
+    counter-increment:step;content:"0" counter(step);
+    position:absolute;top:-13px;left:22px;font-size:.78rem;font-weight:800;letter-spacing:.06em;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+    padding:3px 9px;border-radius:999px;
+  }
+  .step p{color:var(--muted);font-size:.93rem;margin-top:9px}
+
+  /* program */
+  .topic{display:flex;gap:16px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .topic__num{
+    flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:var(--soft);border:1px solid var(--line);font-weight:800;font-size:.85rem;color:var(--brand);
+  }
+  .topic h3{font-size:1rem}
+  .topic p{color:var(--muted);font-size:.88rem;margin-top:4px}
+  .topic__tasks{font-size:.78rem;font-weight:700;color:#0e7490;margin-top:7px}
+
+  /* code demo */
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  @media (max-width:860px){.demo{grid-template-columns:1fr}}
+  .code{
+    background:#0f172a;color:#e2e8f0;border-radius:16px;padding:20px 22px;overflow:auto;
+    font-family:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace;font-size:.84rem;line-height:1.75;
+    border:1px solid #1e293b;
+  }
+  .code__bar{display:flex;gap:6px;margin-bottom:14px}
+  .code__bar i{width:10px;height:10px;border-radius:50%;background:#334155;display:block}
+  .k{color:#c084fc}.s{color:#86efac}.c{color:#64748b}.n{color:#fca5a5}.f{color:#7dd3fc}
+  .tests{display:flex;flex-direction:column;gap:10px}
+  .test{
+    display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:11px;
+    background:#fff;border:1px solid var(--line);font-size:.9rem;
+  }
+  .test b{font-family:Consolas,monospace;font-size:.85rem}
+  .test span:last-child{margin-left:auto;font-weight:800;font-size:.8rem}
+  .test--ok{background:rgba(15,157,88,.06);border-color:rgba(15,157,88,.25)}
+  .test--ok span{color:var(--ok)}
+  .test__dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:rgba(15,157,88,.15);color:var(--ok);font-size:.72rem;font-weight:800}
+  .test--fail{border-color:rgba(220,38,38,.25);background:rgba(220,38,38,.05)}
+  .test--fail span{color:#dc2626}
+  .test--fail .test__dot{background:rgba(220,38,38,.12);color:#dc2626}
+
+  /* cases */
+  .case{padding:24px}
+  .case__score{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+  .case__score .from{color:#94a3b8}
+  .case__score .arrow{color:var(--brand);font-size:1.1rem}
+  .case__score .to{color:var(--ok)}
+  .case__meta{font-size:.82rem;color:var(--muted);margin-top:2px}
+  .case blockquote{
+    margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--brand);
+    background:var(--soft);border-radius:0 10px 10px 0;font-size:.9rem;color:#334155;
+  }
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  @media (max-width:900px){.plans{grid-template-columns:1fr}.plan--featured{padding-top:34px}}
+  .plan{
+    position:relative;display:flex;flex-direction:column;padding:28px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .plan--featured{
+    border:2px solid var(--brand);box-shadow:0 24px 48px -28px rgba(29,92,67,.55);
+  }
+  .plan__flag{
+    position:absolute;top:-13px;left:28px;background:var(--brand);color:#fff;
+    font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 11px;border-radius:999px;
+  }
+  .plan__name{font-weight:700;font-size:1.02rem}
+  .plan__price{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;margin-top:10px}
+  .plan__price small{font-size:.85rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  .plan__per{font-size:.85rem;color:var(--muted);margin-top:2px}
+  .plan ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px;font-size:.92rem}
+  .plan li{display:flex;gap:9px;align-items:flex-start;color:#334155}
+  .plan li::before{content:"✓";color:var(--brand);font-weight:800;flex:none}
+  .plan .btn{margin-top:auto}
+  .plans__note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:18px}
+
+  /* faq */
+  .faq{display:grid;gap:12px;max-width:840px}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 20px;
+  }
+  details[open]{border-color:#b9d6c8}
+  summary{
+    cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-weight:700;position:relative;font-size:1rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);
+    font-size:1.3rem;font-weight:400;color:var(--brand);
+  }
+  details[open] summary::after{content:"–"}
+  details p{padding:0 0 20px;color:var(--muted);font-size:.95rem}
+
+  /* form */
+  .cta{background:linear-gradient(160deg,#111a3a,#1c1f4a 55%,#0f2b3d);color:#fff;border-radius:24px;
+       padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .cta > *{min-width:0}
+  @media (max-width:900px){.cta{grid-template-columns:1fr;padding:32px;gap:30px}}
+  .cta h2{color:#fff}
+  .cta__text p{color:#b9c0d4;margin-top:14px;font-size:.98rem}
+  .cta__list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:11px;font-size:.95rem}
+  .cta__list li{display:flex;gap:10px;color:#dbe1ee}
+  .cta__list li::before{content:"→";color:#7bbf9c;font-weight:800}
+
+  form{background:#fff;border-radius:18px;padding:26px;display:grid;gap:14px;color:var(--ink)}
+  .field{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+  label{font-size:.82rem;font-weight:700;color:#334155}
+  input,select,textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+    font-family:inherit;font-size:.95rem;color:var(--ink);background:#fff;transition:border-color .15s ease;
+    min-width:0;max-width:100%;
+  }
+  select{text-overflow:ellipsis}
+  input:hover,select:hover,textarea:hover{border-color:#c9cede}
+  input:invalid:not(:placeholder-shown){border-color:#f0a3a3}
+  textarea{resize:vertical;min-height:76px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--muted);line-height:1.5}
+  .consent input{width:auto;margin-top:3px;flex:none}
+  .form__msg{display:none;padding:12px 14px;border-radius:10px;font-size:.88rem;font-weight:600}
+  .form__msg.is-ok{display:block;background:rgba(15,157,88,.1);color:#0b7a45}
+  .form__msg.is-err{display:block;background:rgba(220,38,38,.08);color:#b91c1c}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+  /* footer */
+  .footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+  .footer__inner{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+  .footer a{text-decoration:none;font-weight:600;color:#334155}
+  .footer a:hover{color:var(--brand)}
+  .footer__links{display:flex;flex-wrap:wrap;gap:20px}
+
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  .includes{padding:24px}
+  .includes__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .includes__title{font-weight:700;font-size:.98rem}
+  .includes__badge{
+    font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--brand);background:rgba(32,66,48,.09);padding:4px 9px;border-radius:999px;
+  }
+  .includes__list{list-style:none;padding:0;margin:0;display:grid;gap:15px}
+  .includes__list li{display:flex;gap:13px;align-items:flex-start}
+  .includes__ico{
+    flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--soft);border:1px solid var(--line);color:var(--brand);
+    font-weight:800;font-size:.72rem;letter-spacing:.02em;
+  }
+  .includes__list b{display:block;font-size:.93rem;line-height:1.35}
+  .includes__list span{color:var(--muted);font-size:.83rem}
+  .includes__foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="#top">
+      <img class="logo__img" src="logo.png" alt="Шевцов Сергей" width="38" height="38">
+      <span class="logo__text">Шевцов Сергей<small>информатика · ЕГЭ</small></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="#program">Программа</a>
+      <a href="#format">Как проходят</a>
+      <a href="#cases">Результаты</a>
+      <a href="#prices">Цены</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn--primary" href="#signup">Пробный урок</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <div class="chips">
+          <span class="chip"><b>20 лет</b> дистанционного обучения</span>
+          <span class="chip"><b>60 000</b> учеников</span>
+          <span class="chip"><b>50</b> учебных программ</span>
+        </div>
+        <h1>ЕГЭ по информатике на 80+</h1>
+        <p class="lead">
+          Индивидуальные занятия онлайн, 2 раза в неделю. Не натаскиваю на тесты —
+          разбираем все задачи так, чтобы на экзамене вы решали их сами.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#signup">Записаться на бесплатный пробный</a>
+          <a class="btn btn--ghost" href="#program">Посмотреть программу</a>
+        </div>
+        <div class="hero__note">
+          <span><i class="dot" aria-hidden="true"></i>40 минут диагностики — бесплатно</span>
+          <span><i class="dot" aria-hidden="true"></i>Онлайн, по всей России</span>
+        </div>
+      </div>
+
+      <aside class="card includes" aria-label="Что входит в подготовку">
+        <div class="includes__head">
+          <span class="includes__title">Что входит в подготовку</span>
+          <span class="includes__badge">онлайн</span>
+        </div>
+        <ul class="includes__list">
+          <li>
+            <span class="includes__ico" aria-hidden="true">01</span>
+            <div><b>Диагностика</b><span>пробник и карта слабых задач</span></div>
+          </li>
+          <li>
+            <span class="includes__ico" aria-hidden="true">02</span>
+            <div><b>Все 27 задач ЕГЭ</b><span>разбор по кодификатору ФИПИ</span></div>
+          </li>
+          <li>
+            <span class="includes__ico" aria-hidden="true">03</span>
+            <div><b>Python с любого уровня</b><span>включая старт с нуля</span></div>
+          </li>
+          <li>
+            <span class="includes__ico" aria-hidden="true">04</span>
+            <div><b>Домашка с автопроверкой</b><span>ошибка видна сразу, а не через неделю</span></div>
+          </li>
+          <li>
+            <span class="includes__ico" aria-hidden="true">05</span>
+            <div><b>Пробники и отчёт родителям</b><span>каждые 3 недели, с баллами</span></div>
+          </li>
+        </ul>
+        <div class="includes__foot">2 занятия в неделю · ЕГЭ и ОГЭ · записи уроков</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOR WHOM -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Кому подходит</span>
+        <h2>Три типичные ситуации — три разных плана</h2>
+        <p>Перед началом я провожу диагностику: смотрю реальный уровень, а не школьный журнал. От результата зависит, что делаем первые два месяца.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="soft-card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>11 класс, программирования не было</h3>
+          <p>Срочно нужен Python: 60% экзамена решается кодом. Идём от базового синтаксиса сразу к формату задач — без «курса программирования на полгода».</p>
+        </article>
+        <article class="soft-card">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>Застряли на 60–70 баллах</h3>
+          <p>Обычно это 2–3 задачи второй части и невнимательность в первой. Работаем точечно: сложные номера, критерии эксперта, оформление решений.</p>
+        </article>
+        <article class="soft-card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>10 класс, есть время</h3>
+          <p>Сильный задел на два года: алгоритмы, структуры данных, разбор олимпиадных приемов. К 11 классу — запас по времени и спокойствие.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAT -->
+  <section class="section section--soft" id="format">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Как проходят занятия</span>
+        <h2>Четыре шага от диагностики до экзамена</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>Диагностика</h3>
+          <p>Пробный вариант и разбор ошибок. На выходе — карта: какие задачи уже решаются, где дыры, сколько баллов реально взять за 3 месяца.</p>
+        </article>
+        <article class="step">
+          <h3>План под цель</h3>
+          <p>План на каждый месяц с баллом-ориентиром. Вы видите, что и зачем учим, а не «проходим темы по учебнику».</p>
+        </article>
+        <article class="step">
+          <h3>Занятия и домашка</h3>
+          <p>60 минут теории и практики, затем домашка с автопроверкой: ученик сразу видит, какие тесты не прошли.</p>
+        </article>
+        <article class="step">
+          <h3>Пробники</h3>
+          <p>Каждые 3 недели — полноценный вариант в формате ФИПИ с баллами и разбором. Родители получают короткий отчёт.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <section class="section" id="program">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Программа</span>
+        <h2>Все задачи экзамена, разбитые на шесть блоков</h2>
+        <p>Порядок зависит от уровня: иногда начинаем с программирования, а кодирование доходим позже — так быстрее набираются баллы.</p>
+      </div>
+      <div class="grid grid--2">
+        <article class="topic">
+          <span class="topic__num">01</span>
+          <div>
+            <h3>Кодирование и системы счисления</h3>
+            <p>Перевод систем счисления, объём информации, кодировки, звук и изображение.</p>
+            <div class="topic__tasks">Задачи 1–4</div>
+          </div>
+        </article>
+        <article class="topic">
+          <span class="topic__num">02</span>
+          <div>
+            <h3>Логика, таблицы истинности, множества</h3>
+            <p>Законы логики, упрощение выражений, поиск неизвестных, круги Эйлера.</p>
+            <div class="topic__tasks">Задачи 5–8</div>
+          </div>
+        </article>
+        <article class="topic">
+          <span class="topic__num">03</span>
+          <div>
+            <h3>Таблицы, графы, поиск информации</h3>
+            <p>Электронные таблицы, кратчайшие пути, дерево игры, поиск в файлах и документах.</p>
+            <div class="topic__tasks">Задачи 9–13</div>
+          </div>
+        </article>
+        <article class="topic">
+          <span class="topic__num">04</span>
+          <div>
+            <h3>Алгоритмы и исполнители</h3>
+            <p>Пошаговое исполнение, анализ программ, циклы и условия, трассировка.</p>
+            <div class="topic__tasks">Задачи 14–16</div>
+          </div>
+        </article>
+        <article class="topic">
+          <span class="topic__num">05</span>
+          <div>
+            <h3>Программирование на Python</h3>
+            <p>Перебор, рекурсия, обработка последовательностей, задачи повышенной сложности.</p>
+            <div class="topic__tasks">Задачи 17–25</div>
+          </div>
+        </article>
+        <article class="topic">
+          <span class="topic__num">06</span>
+          <div>
+            <h3>Базы данных, сети, оптимизация</h3>
+            <p>SQL-запросы, IP-адресация, оптимизация вычислений, работа с большими файлами.</p>
+            <div class="topic__tasks">Задачи 26–27</div>
+          </div>
+        </article>
+      </div>
+      <p class="plans__note">Нумерация задач — по актуальной спецификации ФИПИ, сверяем с демоверсией на первом занятии.</p>
+    </div>
+  </section>
+
+  <!-- AUTOGRAder -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Домашка с автопроверкой</span>
+        <h2>Ученик видит результат сразу, а не через неделю</h2>
+        <p>Я пишу код, который проверяет решения тестами — как на реальном экзамене, только с мгновенным фидбеком. Поэтому ученик видит ошибку сразу после сдачи, а не ждёт следующего урока.</p>
+      </div>
+      <div class="demo">
+        <div class="code" aria-label="Пример задачи">
+          <div class="code__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre style="margin:0"><span class="c"># Задача 17. Найти сумму чисел, кратных 7</span>
+<span class="k">def</span> <span class="f">solve</span>(data):
+    total = <span class="n">0</span>
+    <span class="k">for</span> x <span class="k">in</span> data:
+        <span class="k">if</span> x % <span class="n">7</span> == <span class="n">0</span>:
+            total += x
+    <span class="k">return</span> total
+
+<span class="c"># тесты запускаются автоматически</span></pre>
+        </div>
+        <div class="tests">
+          <div class="test test--ok"><span class="test__dot" aria-hidden="true">✓</span><span>Тест 1 · пример из условия</span><span>OK</span></div>
+          <div class="test test--ok"><span class="test__dot" aria-hidden="true">✓</span><span>Тест 2 · отрицательные числа</span><span>OK</span></div>
+          <div class="test test--ok"><span class="test__dot" aria-hidden="true">✓</span><span>Тест 3 · пустая последовательность</span><span>OK</span></div>
+          <div class="test test--fail"><span class="test__dot" aria-hidden="true">✕</span><span>Тест 4 · большой файл <b>n = 10⁶</b></span><span>4 из 5</span></div>
+          <div class="test test--ok"><span class="test__dot" aria-hidden="true">✓</span><span>Тест 5 · граничные значения</span><span>OK</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="section" id="cases">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Отзывы</span>
+        <h2>Что говорят ученики</h2>
+        <p>Настоящие отзывы с моего сайта — без правок и приукрашиваний. Выпускники учатся в МГУ, ВШЭ, ИТМО, СПбГУ, КФУ и НГУ.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="case soft-card">
+          <div class="case__meta">Настя · Томск · Python, подготовка к ОГЭ</div>
+          <blockquote>«Занимаемся с Сергеем Викторовичем программированием на Python в течение года дистанционно; до этого дочь ходила на групповые курсы. Разница огромная: репетитор объяснил то, что было непонятно на очных курсах».</blockquote>
+        </article>
+        <article class="case soft-card">
+          <div class="case__meta">Анастасия · Санкт-Петербург · JavaScript с нуля</div>
+          <blockquote>«Программирование — максимально далёкий от моих знаний предмет, но Сергей Викторович объясняет так, что всё становится понятно. Может ответить на любой вопрос, не перегружает информацией и не давит авторитетом».</blockquote>
+        </article>
+        <article class="case soft-card">
+          <div class="case__meta">Дмитрий · Новосибирск · JavaScript с нуля</div>
+          <blockquote>«Не просто прекрасно знает материал, но и умеет его доносить так, чтобы ты достиг полного понимания. Цена за обучение не самая низкая, но оно стоит того».</blockquote>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="section section--soft" id="prices">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Стоимость</span>
+        <h2>Цены без сюрпризов</h2>
+        <p>Оплата по факту занятия или пакетом со скидкой. Пакет можно «заморозить» на время каникул или болезни.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan__name">Одно занятие</div>
+          <div class="plan__price">1 500 ₽</div>
+          <div class="plan__per">60 минут, индивидуально</div>
+          <ul>
+            <li>Разбор любых задач по запросу</li>
+            <li>Домашка с автопроверкой</li>
+            <li>Без обязательств и пакетов</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="#signup">Записаться</a>
+        </article>
+
+        <article class="plan plan--featured">
+          <div class="plan__flag">Выбирают чаще</div>
+          <div class="plan__name">8 занятий</div>
+          <div class="plan__price">11 200 ₽ <small>≈ 1 400 ₽ / урок</small></div>
+          <div class="plan__per">2 раза в неделю, около месяца</div>
+          <ul>
+            <li>Индивидуальный план подготовки</li>
+            <li>Домашка с автопроверкой кода</li>
+            <li>2 пробника с разбором</li>
+            <li>Отчёт родителям раз в месяц</li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="#signup">Взять пакет</a>
+        </article>
+
+        <article class="plan">
+          <div class="plan__name">16 занятий</div>
+          <div class="plan__price">21 600 ₽ <small>≈ 1 350 ₽ / урок</small></div>
+          <div class="plan__per">2 месяца подготовки, старт в сентябре–январе</div>
+          <ul>
+            <li>План до экзамена с запасом времени</li>
+            <li>Все 27 задач + олимпиадные приёмы</li>
+            <li>Пробники каждые 3 недели</li>
+            <li>Поддержка в чате между уроками</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="#signup">Обсудить план</a>
+        </article>
+      </div>
+      <p class="plans__note">
+        Занятия в мини-группе — от 600 ₽ за час с человека. Обучение в группе идёт по тому же плану, но с общей доской и разбором ошибок друг друга.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Вопросы</span>
+        <h2>Частое, что спрашивают перед стартом</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Можно ли подготовиться, если в школе не было программирования?</summary>
+          <p>Да, это самый частый случай. Python в объёме, нужном для ЕГЭ, реально освоить за 1,5–2 месяца занятий. Дальше идёт практика на реальных задачах — именно она даёт баллы.</p>
+        </details>
+        <details>
+          <summary>Сколько занятий нужно, чтобы дойти до 80+?</summary>
+          <p>Зависит от старта. С 60–65 баллов обычно 2–3 месяца. С нуля — от 5 месяцев. Точную оценку я даю после первого пробника, а не «на глаз».</p>
+        </details>
+        <details>
+          <summary>Что делать, если нужно срочно, за 2 месяца?</summary>
+          <p>Строим план по приоритету: сначала задачи, которые дают больше всего баллов за меньшее время. Это не «всё успеть», это «взять максимум» — честно скажу, какой балл реальен.</p>
+        </details>
+        <details>
+          <summary>Как проходит занятие и что нужно от ученика?</summary>
+          <p>Онлайн в Zoom или Discord, 60 минут. Нужны компьютер, стабильный интернет и возможность писать код. Запись присылаю после урока вместе с домашкой.</p>
+        </details>
+        <details>
+          <summary>А если урок нужно перенести?</summary>
+          <p>Предупреждайте минимум за 6 часов — перенесу без потери оплаты. Отменили позже — занятие списывается: я тоже планирую своё время.</p>
+        </details>
+        <details>
+          <summary>Пробный урок правда бесплатный?</summary>
+          <p>Да, 40 минут: диагностика, разбор двух задач и план. После этого вы решаете, работать с нами или нет, без давления и «а давайте сразу оплатим пакет».</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section class="section" id="signup">
+    <div class="container">
+      <div class="cta">
+        <div class="cta__text">
+          <span class="eyebrow" style="color:#9fd8bb">Первый шаг</span>
+          <h2>Пробный урок — 40 минут, бесплатно</h2>
+          <p>На нём мы вместе решим пару задач, я посмотрю на уровень и скажу честно: что реально взять к экзамену и сколько это займёт.</p>
+          <ul class="cta__list">
+            <li>Без обязательств и предоплаты</li>
+            <li>Разбор ошибок и карта задач</li>
+            <li>Сразу видно, комфортно ли ученику заниматься</li>
+          </ul>
+        </div>
+
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="name">Имя ученика или родителя</label>
+            <input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="grade">Класс</label>
+            <select id="grade" name="grade" required>
+              <option value="" disabled selected>Выберите класс</option>
+              <option>10 класс</option>
+              <option>11 класс</option>
+              <option>9 класс и младше</option>
+              <option>Уже сдавал(а) — готовлюсь в вуз</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="contact">Telegram или телефон</label>
+            <input id="contact" name="contact" type="text" placeholder="@username или +7 999 000-00-00" required>
+          </div>
+
+          <div class="field">
+            <label for="goal">Цель</label>
+            <select id="goal" name="goal">
+              <option>80+ баллов</option>
+              <option>90+ баллов</option>
+              <option>Готовлюсь с нуля</option>
+              <option>Поднять с 60 до 75</option>
+              <option>Пока просто разобраться</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="comment">Комментарий — необязательно</label>
+            <textarea id="comment" name="comment" placeholder="Например: слабое место — 27-я задача, нужно по вторникам после 18:00"></textarea>
+          </div>
+
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="consent">
+            <input type="checkbox" name="consent" required>
+            <span>Согласен(на) на обработку персональных данных — только для связи по заявке.</span>
+          </label>
+
+          <button class="btn btn--primary btn--block" type="submit">Получить бесплатный разбор</button>
+          <div class="form__msg" id="form-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      © 2026 Шевцов Сергей Викторович<br>
+      <span style="font-size:.82rem">Информатика · ЕГЭ и ОГЭ · программирование</span>
+    </div>
+    <div class="footer__links">
+      <a href="https://wa.me/79207445520" rel="nofollow">WhatsApp +7 920 744-55-20</a>
+      <a href="https://www.shevtsov.education" rel="nofollow">Основной сайт</a>
+      <a href="mailto:info@shevtsov.education">Почта</a>
+      <a href="#">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Куда уходит заявка: webhook n8n/Make, Cloudflare Worker или Formspree.
+  // Оставьте пустым — форма будет работать в демо-режиме (данные только в консоли).
+  var FORM_ENDPOINT = "";
+
+  var form = document.getElementById("signup-form");
+  var msg = document.getElementById("form-msg");
+
+  function show(kind, text) {
+    msg.className = "form__msg " + (kind === "ok" ? "is-ok" : "is-err");
+    msg.textContent = text;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    if (!form.checkValidity()) {
+      show("err", "Заполните имя, класс, контакт и согласие на обработку данных.");
+      var firstBad = form.querySelector(":invalid");
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    if (form.website.value) return; // honeypot
+
+    var data = Object.fromEntries(new FormData(form).entries());
+    data.page = location.href;
+    data.time = new Date().toISOString();
+    data.utm = new URLSearchParams(location.search).toString();
+
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = "Отправляем…";
+
+    if (!FORM_ENDPOINT) {
+      console.warn("[демо] заявка не отправлена, FORM_ENDPOINT не задан:", data);
+      show("ok", "Демо-режим: заявка прошла валидацию. Укажите FORM_ENDPOINT, чтобы получать её в Telegram.");
+      btn.disabled = false;
+      btn.textContent = "Получить бесплатный разбор";
+      return;
+    }
+
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r; })
+      .then(function () {
+        show("ok", "Заявка отправлена. Напишу в течение дня и предложу время пробного урока.");
+        form.reset();
+      })
+      .catch(function () {
+        show("err", "Не получилось отправить. Напишите в Telegram — там отвечу быстрее.");
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = "Получить бесплатный разбор";
+      });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Шевцов Сергей Викторович — подготовка к ЕГЭ по информатике",
+  "description": "Индивидуальные онлайн-занятия по информатике и программированию, подготовка к ЕГЭ и ОГЭ.",
+  "areaServed": "RU",
+  "url": "https://shevtsov.education",
+  "makesOffer": {
+    "@type": "Offer",
+    "name": "Подготовка к ЕГЭ по информатике",
+    "price": "1500",
+    "priceCurrency": "RUB"
+  }
+}
+</script>
+</body>
+</html>

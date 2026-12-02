@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>Подготовка к ЕГЭ по информатике на 80+ баллов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Showroom palette & shape tokens */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      --primary: #006bd6;
+      --primary-hover: #0056b3;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --tertiary: #1d1d1f;
+      --error: #c40013;
+      --error-container: #fdebec;
+      --on-error: #ffffff;
+
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #1a7431;
+      --data-4: #7b389c;
+      --data-context: #aeaeb2;
+
+      --font-headline: 'Inter Tight', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      --headline-tracking: -0.03em;
+      --figure-tracking: -0.025em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --seg-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+      --selected-ring: 0 0 0 2px var(--primary);
+      --chevron: " \203A";
+
+      /* 3. Shared semantic, scale, spacing & motion tokens */
+      --positive: #1a7431;
+      --positive-container: #e8f5ec;
+      --warning: #a64600;
+      --warning-container: #fff4eb;
+      --focus: #006bd6;
+
+      --display-size: clamp(2.25rem, 1.35rem + 3.6vw, 4.125rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout containers */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+    .container * { min-width: 0; }
+
+    /* Top navigation */
+    .site-header {
+      background: var(--background);
+      padding-block: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--on-surface);
+      color: var(--background);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding-block: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover { color: var(--on-surface); }
+
+    /* Tonal section bands */
+    .band {
+      padding-block: var(--space-2xl);
+      background: var(--background);
+    }
+    .band.alt {
+      background: var(--surface-container-low);
+    }
+    .band.alt .tile {
+      background: var(--background);
+    }
+    .band.alt .tile-nested {
+      background: var(--surface-container-low);
+    }
+
+    /* Centered headline stack */
+    .headline-stack {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto var(--space-xl);
+    }
+    .hero-stack {
+      padding-top: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0;
+    }
+    .headline-stack h1,
+    .headline-stack h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline-stack h1 {
+      font-size: var(--display-size);
+    }
+    .headline-stack h2 {
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+      margin: var(--space-md) auto 0;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+    }
+
+    /* Buttons & links */
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+      margin-top: var(--space-lg);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      padding: 0.8125rem var(--space-lg);
+      min-height: 44px;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      padding: 0.75rem var(--space-lg);
+      min-height: 44px;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 1rem;
+      text-decoration: none;
+      min-height: 44px;
+      padding-inline: var(--space-xs);
+      cursor: pointer;
+      background: none;
+      border: 0;
+    }
+    .link-more::after { content: var(--chevron); margin-left: 0.15em; }
+    .link-more:hover { text-decoration: underline; }
+
+    /* Tiles */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 0;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .tile-nested {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .tile.figure {
+      text-align: center;
+      padding: var(--space-lg);
+    }
+    .tile.figure .label {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+    .tile.figure .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.625rem);
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .tile.figure .caption {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      margin-top: var(--space-xs);
+      line-height: 1.4;
+    }
+
+    .tile-clickable {
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .tile-clickable:hover {
+      box-shadow: var(--tile-shadow-hover);
+      transform: translateY(-2px);
+    }
+    .tile-clickable.is-selected {
+      box-shadow: var(--selected-ring), var(--tile-shadow-hover);
+    }
+
+    /* Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-asymmetric-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Chips & status badges */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.75rem;
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .chip-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .chip-warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .chip-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .chip-neutral {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    /* Segmented controls */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      max-width: 100%;
+    }
+    .seg-btn {
+      background: transparent;
+      color: var(--on-surface);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .seg-btn.is-active {
+      background: var(--background);
+      color: var(--on-surface);
+      box-shadow: var(--seg-shadow);
+    }
+    .band.alt .segmented .seg-btn.is-active {
+      background: var(--background);
+    }
+
+    /* Autograder workbench */
+    .autograder-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .autograder-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .task-prompt-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .task-prompt-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .task-prompt-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .code-surface {
+      background: var(--tertiary);
+      color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+      white-space: pre;
+      tab-size: 4;
+    }
+    .code-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-sm);
+    }
+    .code-label {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .variant-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .variant-pill {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .variant-pill:hover {
+      background: var(--surface-container);
+    }
+    .variant-pill.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .test-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .test-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      font-size: 0.875rem;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .test-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .test-name {
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .test-detail {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+    }
+    .test-status {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--rounded);
+    }
+    .test-status.pass {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .test-status.fail {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .test-status.wait {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .diagnostic-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--primary-container);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .diagnostic-box.is-error {
+      background: var(--warning-container);
+    }
+    .diagnostic-box.is-pass {
+      background: var(--positive-container);
+    }
+
+    /* Comparison strip */
+    .compare-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .compare-item h3 {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+    }
+    .compare-item p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Curriculum modules */
+    .module-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .module-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .module-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .list-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cadence-strip {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .cadence-step {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .cadence-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .cadence-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .cadence-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Calculator & Tariffs */
+    .calc-tile {
+      margin-bottom: var(--space-xl);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .calc-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .input-pill,
+    .select-pill {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.625rem var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-pill {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+    .input-pill:focus,
+    .select-pill:focus {
+      border-color: var(--primary);
+      outline: 3px solid var(--primary-container);
+      outline-offset: 0;
+    }
+    .input-pill.is-error {
+      border-color: var(--error);
+    }
+    .num-pill {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .calc-output {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .calc-score-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .calc-big-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .calc-mini-box {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .calc-mini-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .calc-mini-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-rec-strip {
+      background: var(--primary-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Tariff cards */
+    .tariff-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      position: relative;
+    }
+    .tariff-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .tariff-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .tariff-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0;
+    }
+    .tariff-price {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.875rem;
+      letter-spacing: var(--figure-tracking);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .tariff-per-lesson {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .tariff-btn {
+      width: 100%;
+    }
+
+    /* Cases & Chart */
+    .chart-wrapper {
+      position: relative;
+      height: 320px;
+      min-height: 320px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .cases-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .case-card {
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border: 0;
+    }
+    .case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .case-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+    }
+    .case-score {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .case-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .case-detail-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      font-size: 0.9375rem;
+    }
+
+    /* Lead Magnet & Telegram Bot simulator */
+    .bot-shell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .bot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .bot-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .bot-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bot-bubble {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .bot-bubble.user {
+      background: var(--primary-container);
+      color: var(--on-surface);
+      align-self: flex-end;
+      max-width: 85%;
+    }
+    .bot-actions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .copy-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-top: var(--space-md);
+    }
+    .handle-badge {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      background: var(--surface-container-low);
+      padding: 0.5625rem var(--space-md);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+    .inline-feedback {
+      font-size: 0.875rem;
+      color: var(--positive);
+      font-weight: 500;
+      min-height: 1.25rem;
+    }
+    .inline-feedback.is-error {
+      color: var(--error);
+    }
+
+    /* Booking form */
+    .booking-tile {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .form-full {
+      grid-column: 1 / -1;
+    }
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-top: var(--space-lg);
+    }
+    .booking-summary-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .summary-item-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .summary-item-val {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      padding-block: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .footer-note {
+      max-width: 60ch;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Container queries for component-level adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .calc-grid,
+      .autograder-shell,
+      .form-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .compare-row, .cadence-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-asymmetric-main, .autograder-shell, .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .band { padding-block: var(--space-xl); }
+      .container { padding-inline: var(--space-md); }
+      .grid-4, .grid-3, .grid-2, .compare-row, .cadence-strip, .form-grid, .summary-grid, .calc-metrics-row {
+        grid-template-columns: 1fr;
+      }
+      .slider-number-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .tile { padding: var(--space-lg) var(--space-md); }
+      .actions-row { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-secondary { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <i data-lucide="terminal" style="width:16px;height:16px;"></i>
+        </span>
+        <span>ИнфоПрактикум · ЕГЭ 80+</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация по разделам">
+        <a href="#autograder" class="nav-link">Автогрейдер</a>
+        <a href="#curriculum" class="nav-link">Программа</a>
+        <a href="#tariffs" class="nav-link">Тарифы и расчёт</a>
+        <a href="#cases" class="nav-link">Результаты</a>
+        <a href="#lead-magnet" class="nav-link">50 задач PDF</a>
+      </nav>
+      <a href="#booking" class="btn-primary btn-sm">Пробный урок</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="band">
+      <div class="container">
+        <div class="headline-stack hero-stack">
+          <span class="eyebrow">Подготовка к ЕГЭ по информатике · 10–11 классы</span>
+          <h1>ЕГЭ по информатике на 80+ баллов</h1>
+          <p class="lede">
+            Системная подготовка без зубрёжки: 2 занятия в неделю, разбор всех 27 задач на Python и в таблицах, пробные экзамены каждые 3 недели и мгновенная автопроверка домашних заданий.
+          </p>
+          <div class="actions-row">
+            <a href="#booking" class="btn-primary">Записаться на бесплатный пробный урок</a>
+            <a href="#lead-magnet" class="link-more">Получить PDF «50 задач с разборами»</a>
+          </div>
+        </div>
+
+        <div class="grid-4 reveal">
+          <div class="tile figure">
+            <div class="label">Целевой ориентир</div>
+            <div class="value">80+</div>
+            <div class="caption">баллов при регулярной сдаче ДЗ и пробников</div>
+          </div>
+          <div class="tile figure">
+            <div class="label">Охват экзамена</div>
+            <div class="value">27 из 27</div>
+            <div class="caption">задач КИМ: логика, таблицы, Python и алгоритмы</div>
+          </div>
+          <div class="tile figure">
+            <div class="label">Диагностика</div>
+            <div class="value">1 раз / 3 нед.</div>
+            <div class="caption">полный пробный экзамен с разбором каждой ошибки</div>
+          </div>
+          <div class="tile figure">
+            <div class="label">Проверка домашки</div>
+            <div class="value">0 мин</div>
+            <div class="caption">автогрейдер проверяет код сразу после отправки</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. УТП: АВТОГРЕЙДЕР -->
+    <section id="autograder" class="band alt">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Ключевое отличие от обычного репетитора</span>
+          <h2>Домашка проверяется автоматически, а не через неделю</h2>
+          <p class="lede">
+            Ученик отправляет решение и за секунду видит статус тестов — например, «прошло 4 из 6» и причину сбоя. На уроке не тратится время на рутину: разбираем только реальные трудности.
+          </p>
+        </div>
+
+        <div class="tile card-wrapper reveal">
+          <div class="autograder-header">
+            <div class="segmented" role="tablist" aria-label="Выбор задания ЕГЭ для демонстрации автогрейдера">
+              <button type="button" class="seg-btn is-active" id="tab-task-17" onclick="selectAutograderTask('17')">№ 17 · Последовательности</button>
+              <button type="button" class="seg-btn" id="tab-task-2" onclick="selectAutograderTask('2')">№ 2 · Таблица истинности</button>
+              <button type="button" class="seg-btn" id="tab-task-25" onclick="selectAutograderTask('25')">№ 25 · Маски и делители</button>
+            </div>
+          </div>
+
+          <div class="autograder-shell">
+            <div>
+              <div class="task-prompt-box">
+                <h3 class="task-prompt-title" id="ag-task-title">Задание № 17 — Пары элементов последовательности</h3>
+                <p class="task-prompt-desc" id="ag-task-desc">
+                  Определите количество пар соседних элементов файла, в которых хотя бы одно число оканчивается на 3, а сумма квадратов меньше квадрата минимального элемента.
+                </p>
+              </div>
+
+              <div class="code-meta-row">
+                <span class="code-label">Выберите вариант решения ученика:</span>
+              </div>
+              <div class="variant-pills">
+                <button type="button" class="variant-pill is-active" id="var-btn-buggy" onclick="selectCodeVariant('buggy')">Частая ошибка (4/6)</button>
+                <button type="button" class="variant-pill" id="var-btn-slow" onclick="selectCodeVariant('slow')">Лимит времени (5/6)</button>
+                <button type="button" class="variant-pill" id="var-btn-ok" onclick="selectCodeVariant('ok')">Верное решение (6/6)</button>
+              </div>
+
+              <pre class="code-surface" id="ag-code-view"></pre>
+
+              <button type="button" class="btn-primary" id="ag-run-btn" onclick="runAutograderTests()">
+                <i data-lucide="play" style="width:16px;height:16px;"></i>
+                <span>Запустить автопроверку (6 тестов)</span>
+              </button>
+            </div>
+
+            <div>
+              <div class="code-meta-row">
+                <span class="code-label">Результат pytest-проверки</span>
+                <span class="chip" id="ag-summary-chip">Готово к запуску</span>
+              </div>
+
+              <div class="test-list" id="ag-test-list"></div>
+
+              <div class="diagnostic-box" id="ag-diagnostic-box">
+                Нажмите «Запустить автопроверку», чтобы увидеть, как система мгновенно находит ошибку в граничном условии или скорости алгоритма.
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-row">
+            <div class="tile-nested compare-item">
+              <h3>Мгновенная реакция</h3>
+              <p>Ошибка в знаке отрицательного числа или таймаут на 10⁵ строках видны сразу, пока задача ещё в голове.</p>
+            </div>
+            <div class="tile-nested compare-item">
+              <h3>Прозрачность для родителей</h3>
+              <p>В личном трекере фиксируется процент выполненных домашних работ и прогресс по каждому из 27 заданий.</p>
+            </div>
+            <div class="tile-nested compare-item">
+              <h3>Без списывания ответов</h3>
+              <p>Проверяется логика и скорость работы программы на скрытых наборах данных, а не подстановка одного числа.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ПРОГРАММА И ФОРМАТ -->
+    <section id="curriculum" class="band">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Система 2 × 27 × 3</span>
+          <h2>Все 27 задач экзамена в чётком учебном маршруте</h2>
+          <p class="lede">
+            Занимаемся 2 раза в неделю по 60 минут. Программа выстроена от надёжного фундамента к сложным алгоритмам второй части, чтобы исключить случайную потерю баллов.
+          </p>
+        </div>
+
+        <div class="grid-3 reveal">
+          <div class="tile module-card">
+            <span class="chip">Модуль 1 · Задания 1–14</span>
+            <h3>База до 60 баллов без потерь</h3>
+            <p>Закрываем всю первую часть, на которой многие теряют простые баллы из-за невнимательности.</p>
+            <ul class="clean-list">
+              <li><i data-lucide="check" class="list-icon" style="width:18px;height:18px;"></i><span>Графы, таблицы истинности и кодирование (№ 1–5, 7, 11)</span></li>
+              <li><i data-lucide="check" class="list-icon" style="width:18px;height:18px;"></i><span>Электронные таблицы Excel и работа со строками (№ 9, 12)</span></li>
+              <li><i data-lucide="check" class="list-icon" style="width:18px;height:18px;"></i><span>Комбинаторика и системы счисления в Python (№ 8, 14)</span></li>
+            </ul>
+          </div>
+
+          <div class="tile module-card">
+            <span class="chip">Модуль 2 · Задания 15–23</span>
+            <h3>Уверенный выход на 80+</h3>
+            <p>Осваиваем программирование ключевых задач экзамена с едиными и понятными шаблонами кода.</p>
+            <ul class="clean-list">
+              <li><i data-lucide="check" class="list-icon" style="width:18px;height:18px;"></i><span>Логика, рекурсия и обработка файлов (№ 15, 16, 17)</span></li>
+              <li><i data-lucide="check" class="list-icon" style="width:18px;height:18px;"></i><span>Теория игр двумя способами: таблицы и код (№ 19–21)</span></li>
+              <li><i data-lucide="check" class="list-icon" style="width:18px;height:18px;"></i><span>Динамическое программирование и процессы (№ 18, 22, 23)</span></li>
+            </ul>
+          </div>
+
+          <div class="tile module-card">
+            <span class="chip">Модуль 3 · Задания 24–27</span>
+            <h3>Запас прочности на 88–100</h3>
+            <p>Задачи повышенной сложности, которые дают решающее преимущество при поступлении на бюджет.</p>
+            <ul class="clean-list">
+              <li><i data-lucide="check" class="list-icon" style="width:18px;height:18px;"></i><span>Эффективный разбор длинных строк и делителей (№ 24, 25)</span></li>
+              <li><i data-lucide="check" class="list-icon" style="width:18px;height:18px;"></i><span>Жадные алгоритмы и сортировка массивов (№ 26)</span></li>
+              <li><i data-lucide="check" class="list-icon" style="width:18px;height:18px;"></i><span>Оптимизация алгоритмов от O(N²) до O(N) (№ 27)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tile cadence-strip reveal">
+          <div class="cadence-step">
+            <span class="cadence-num">Шаг 01</span>
+            <span class="cadence-title">2 урока в неделю</span>
+            <span class="cadence-desc">Живой разбор темы, написание кода вместе и отработка приёмов без воды.</span>
+          </div>
+          <div class="cadence-step">
+            <span class="cadence-num">Шаг 02</span>
+            <span class="cadence-title">Домашка с автотестами</span>
+            <span class="cadence-desc">После каждого урока — 6–10 задач с мгновенной проверкой и подсказками.</span>
+          </div>
+          <div class="cadence-step">
+            <span class="cadence-num">Шаг 03</span>
+            <span class="cadence-title">Пробник раз в 3 недели</span>
+            <span class="cadence-desc">Полный вариант ЕГЭ на таймер, чтобы тренировать распределение 3 ч 55 мин.</span>
+          </div>
+          <div class="cadence-step">
+            <span class="cadence-num">Шаг 04</span>
+            <span class="cadence-title">Напоминания и отчёт</span>
+            <span class="cadence-desc">Бот напоминает за 24 ч и за 1 ч до урока, а родители видят динамику баллов.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. КАЛЬКУЛЯТОР И ПАКЕТНЫЕ ТАРИФЫ -->
+    <section id="tariffs" class="band alt">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Калькулятор траектории и пакеты</span>
+          <h2>Понятные пакеты вместо разовой почасовки</h2>
+          <p class="lede">
+            Пакетная система закрепляет регулярность занятий и снижает стоимость урока до 22%. Рассчитайте свой план подготовки и выберите удобный формат.
+          </p>
+        </div>
+
+        <!-- Интерактивный калькулятор -->
+        <div class="tile calc-tile card-wrapper reveal">
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <div class="field-group">
+                <label class="field-label" for="calc-score-input">Текущий уровень (вторичный балл пробника)</label>
+                <div class="slider-number-row">
+                  <input type="range" id="calc-score-slider" min="0" max="92" step="1" value="54" oninput="syncScoreFromSlider(this.value)">
+                  <input type="number" id="calc-score-input" class="input-pill num-pill" min="0" max="92" value="54" oninput="syncScoreFromNumber(this.value)">
+                </div>
+                <span class="field-hint">Если пробник ещё не писали — оставьте 40–50 баллов для базового расчёта.</span>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Целевой результат на ЕГЭ</span>
+                <div class="segmented" role="group" aria-label="Выбор целевого балла">
+                  <button type="button" class="seg-btn" id="target-75" onclick="setTargetScore(75)">75+</button>
+                  <button type="button" class="seg-btn" id="target-80" onclick="setTargetScore(80)">80+</button>
+                  <button type="button" class="seg-btn is-active" id="target-88" onclick="setTargetScore(88)">88+</button>
+                  <button type="button" class="seg-btn" id="target-95" onclick="setTargetScore(95)">95+</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="calc-months-input">Сколько месяцев осталось до экзамена</label>
+                <div class="slider-number-row">
+                  <input type="range" id="calc-months-slider" min="2" max="9" step="1" value="6" oninput="syncMonthsFromSlider(this.value)">
+                  <input type="number" id="calc-months-input" class="input-pill num-pill" min="2" max="9" value="6" oninput="syncMonthsFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Интенсивность занятий</span>
+                <div class="segmented" role="group" aria-label="Частота занятий в неделю">
+                  <button type="button" class="seg-btn is-active" id="freq-2" onclick="setLessonFreq(2)">2 занятия в неделю</button>
+                  <button type="button" class="seg-btn" id="freq-3" onclick="setLessonFreq(3)">3 занятия в неделю</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-output">
+              <div class="calc-score-line">
+                <div>
+                  <div class="field-hint">Прогноз маршрута</div>
+                  <div class="calc-big-value" id="calc-route-headline">54 → 88 баллов</div>
+                </div>
+                <span class="chip chip-positive" id="calc-delta-badge">+34 балла за 6 мес.</span>
+              </div>
+
+              <div class="calc-metrics-row">
+                <div class="calc-mini-box">
+                  <div class="calc-mini-label">Всего занятий в плане</div>
+                  <div class="calc-mini-val" id="calc-total-lessons">48 уроков</div>
+                </div>
+                <div class="calc-mini-box">
+                  <div class="calc-mini-label">Пробников каждые 3 нед.</div>
+                  <div class="calc-mini-val" id="calc-total-mocks">8 пробников</div>
+                </div>
+                <div class="calc-mini-box">
+                  <div class="calc-mini-label">Задач в автогрейдере</div>
+                  <div class="calc-mini-val" id="calc-total-tasks">~380 задач</div>
+                </div>
+                <div class="calc-mini-box">
+                  <div class="calc-mini-label">Приоритетный акцент</div>
+                  <div class="calc-mini-val" id="calc-focus-block">№ 15–27</div>
+                </div>
+              </div>
+
+              <div class="calc-rec-strip">
+                <strong id="calc-rec-title">Оптимально: Пакет 16 уроков (1 800 ₽ / занятие)</strong>
+                <span class="field-hint" id="calc-rec-desc" style="color:var(--on-surface);">
+                  Экономия 8 000 ₽ на каждых 16 занятиях по сравнению с разовой оплатой.
+                </span>
+              </div>
+
+              <button type="button" class="btn-primary" id="calc-apply-btn" onclick="applyCalculatedPlan()">
+                Выбрать рекомендованный пакет и записаться
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточки пакетных тарифов -->
+        <div class="grid-4 reveal">
+          <div class="tile tariff-card tile-clickable" id="tariff-card-trial" onclick="selectTariff('trial')">
+            <div class="tariff-top">
+              <div class="tariff-head">
+                <h3 class="tariff-name">Пробный урок</h3>
+                <span class="chip chip-positive">Старт</span>
+              </div>
+              <div class="tariff-price">0 ₽</div>
+              <div class="tariff-per-lesson">45 минут · диагностика</div>
+              <ul class="clean-list">
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>Оценка текущего балла по КИМ</span></li>
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>Разбор 3–4 показательных задач</span></li>
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>План выхода на 80+ для родителей</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary tariff-btn" onclick="chooseTariffAndScroll('trial', event)">Записаться бесплатно</button>
+          </div>
+
+          <div class="tile tariff-card tile-clickable" id="tariff-card-1" onclick="selectTariff('1')">
+            <div class="tariff-top">
+              <div class="tariff-head">
+                <h3 class="tariff-name">1 урок</h3>
+                <span class="chip chip-neutral">Разово</span>
+              </div>
+              <div class="tariff-price">2 300 ₽</div>
+              <div class="tariff-per-lesson">2 300 ₽ / занятие 60 мин</div>
+              <ul class="clean-list">
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>Точечный разбор сложной темы</span></li>
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>Разбор написанного пробника</span></li>
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>Доступ к автогрейдеру на 7 дней</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary tariff-btn" onclick="chooseTariffAndScroll('1', event)">Выбрать 1 урок</button>
+          </div>
+
+          <div class="tile tariff-card tile-clickable is-selected" id="tariff-card-8" onclick="selectTariff('8')">
+            <div class="tariff-top">
+              <div class="tariff-head">
+                <h3 class="tariff-name">8 уроков</h3>
+                <span class="chip">Выгода 13%</span>
+              </div>
+              <div class="tariff-price">16 000 ₽</div>
+              <div class="tariff-per-lesson">2 000 ₽ / занятие · 1 месяц</div>
+              <ul class="clean-list">
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>2 урока в неделю по расписанию</span></li>
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>Автогрейдер 24/7 и 1–2 пробника</span></li>
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>Еженедельный отчёт родителям</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary tariff-btn" onclick="chooseTariffAndScroll('8', event)">Выбрать 8 уроков</button>
+          </div>
+
+          <div class="tile tariff-card tile-clickable" id="tariff-card-16" onclick="selectTariff('16')">
+            <div class="tariff-top">
+              <div class="tariff-head">
+                <h3 class="tariff-name">16 уроков</h3>
+                <span class="chip chip-warning">Выгода 22%</span>
+              </div>
+              <div class="tariff-price">28 800 ₽</div>
+              <div class="tariff-per-lesson">1 800 ₽ / занятие · 2 месяца</div>
+              <ul class="clean-list">
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>Экономия 8 000 ₽ на пакете</span></li>
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>2–3 полных пробника с разбором</span></li>
+                <li><i data-lucide="check" class="list-icon" style="width:16px;height:16px;"></i><span>Приоритетные слоты в расписании</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary tariff-btn" onclick="chooseTariffAndScroll('16', event)">Выбрать 16 уроков</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. РЕЗУЛЬТАТЫ И КЕЙСЫ -->
+    <section id="cases" class="band">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Результаты и динамика</span>
+          <h2>Реальный рост баллов от пробника к пробнику</h2>
+          <p class="lede">
+            Каждые 3 недели ученики пишут полный вариант ЕГЭ. Нажмите на любой кейс справа, чтобы сравнить траекторию роста с целевым порогом 80 баллов.
+          </p>
+        </div>
+
+        <div class="grid-asymmetric-main reveal">
+          <div class="tile">
+            <div class="code-meta-row">
+              <strong id="chart-case-heading" style="font-family:var(--font-headline);font-size:1.1875rem;">Аня, 11 класс: рост с 54 до 88 баллов за 5 месяцев</strong>
+              <span class="chip chip-positive" id="chart-case-delta">+34 балла</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="cases-chart" aria-label="График динамики баллов ЕГЭ на пробниках каждые 3 недели"></canvas>
+            </div>
+            <div class="case-detail-panel" id="case-detail-text">
+              <strong>Точка А:</strong> путаница в логических выражениях (№ 15) и отсутствие системного подхода к задачам 24–27. <strong>Что сработало:</strong> 2 урока в неделю по пакету на 16 занятий и более 320 решённых задач в автогрейдере. <strong>Итог ЕГЭ:</strong> 88 баллов.
+            </div>
+          </div>
+
+          <div class="cases-stack" role="list" aria-label="Кейсы учеников">
+            <button type="button" class="tile tile-clickable case-card is-selected" id="case-btn-anya" onclick="selectCase('anya')">
+              <div class="case-top">
+                <span class="case-name">Аня, 11 класс</span>
+                <span class="case-score">54 → 88</span>
+              </div>
+              <span class="case-meta">За 5 месяцев · закрыла вторую часть и Python с нуля в 11 классе</span>
+            </button>
+
+            <button type="button" class="tile tile-clickable case-card" id="case-btn-dmitry" onclick="selectCase('dmitry')">
+              <div class="case-top">
+                <span class="case-name">Дмитрий, 11 класс</span>
+                <span class="case-score">38 → 82</span>
+              </div>
+              <span class="case-meta">За 7 месяцев · стабильно писал пробники каждые 3 недели и убрал ошибки в базе</span>
+            </button>
+
+            <button type="button" class="tile tile-clickable case-card" id="case-btn-sofia" onclick="selectCase('sofia')">
+              <div class="case-top">
+                <span class="case-name">София, 11 класс</span>
+                <span class="case-score">67 → 93</span>
+              </div>
+              <span class="case-meta">За 4 месяца · оптимизировала алгоритмы в № 26–27 для поступления на бюджет</span>
+            </button>
+
+            <button type="button" class="tile tile-clickable case-card" id="case-btn-artem" onclick="selectCase('artem')">
+              <div class="case-top">
+                <span class="case-name">Артём, 11 класс</span>
+                <span class="case-score">46 → 84</span>
+              </div>
+              <span class="case-meta">За 6 месяцев · еженедельная статистика автогрейдера помогла выровнять темп</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ЛИД-МАГНИТ (TELEGRAM-БОТ + PDF) -->
+    <section id="lead-magnet" class="band alt">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Бесплатный материал для самостоятельной оценки</span>
+          <h2>PDF «50 задач ЕГЭ с разборами» в Telegram-боте</h2>
+          <p class="lede">
+            Внутри — подборка ключевых заданий 1–27 с типовыми ловушками ФИПИ, готовыми шаблонами решений на Python и короткими пояснениями.
+          </p>
+        </div>
+
+        <div class="tile grid-2 reveal">
+          <div>
+            <h3 style="font-family:var(--font-headline);font-size:1.375rem;margin:0 0 var(--space-sm);">Что внутри сборника</h3>
+            <ul class="clean-list" style="margin-bottom:var(--space-lg);">
+              <li><i data-lucide="file-text" class="list-icon" style="width:18px;height:18px;"></i><span>50 задач разного уровня сложности с пошаговым разбором решений</span></li>
+              <li><i data-lucide="code-2" class="list-icon" style="width:18px;height:18px;"></i><span>Шпаргалка по базовым конструкциям Python для заданий 2, 5, 8, 12, 14–17, 23–25</span></li>
+              <li><i data-lucide="alert-circle" class="list-icon" style="width:18px;height:18px;"></i><span>Чек-лист частых ошибок, на которых теряют 10–15 вторичных баллов</span></li>
+            </ul>
+
+            <div class="field-group">
+              <span class="field-label">Telegram-бот приёмной (выдача PDF и запись на пробный)</span>
+              <div class="copy-row">
+                <span class="handle-badge" id="bot-handle-text">@ege_inf_check_bot</span>
+                <button type="button" class="btn-primary btn-sm" onclick="copyBotHandle()">Скопировать адрес бота</button>
+                <button type="button" class="btn-secondary btn-sm" onclick="downloadDemoChecklist()">Скачать 5 демо-задач (.txt)</button>
+              </div>
+              <div class="inline-feedback" id="bot-copy-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="bot-shell">
+            <div class="bot-header">
+              <div class="bot-identity">
+                <span class="bot-avatar" aria-hidden="true">
+                  <i data-lucide="bot" style="width:18px;height:18px;"></i>
+                </span>
+                <div>
+                  <div style="font-weight:600;font-size:0.9375rem;">Приёмная подготовки к ЕГЭ</div>
+                  <div style="font-size:0.75rem;color:var(--on-surface-variant);">@ege_inf_check_bot · автовыдача PDF</div>
+                </div>
+              </div>
+              <span class="chip chip-positive">Онлайн</span>
+            </div>
+
+            <div class="bot-bubble">
+              Привет! Выберите ваш текущий уровень подготовки, чтобы увидеть, какие разделы PDF «50 задач ЕГЭ с разборами» стоит открыть в первую очередь.
+            </div>
+
+            <div class="bot-actions-grid" role="group" aria-label="Симулятор выбора уровня в Telegram-боте">
+              <button type="button" class="variant-pill is-active" id="bot-lvl-base" onclick="selectBotLevel('base')">До 50 баллов</button>
+              <button type="button" class="variant-pill" id="bot-lvl-mid" onclick="selectBotLevel('mid')">50–75 баллов</button>
+              <button type="button" class="variant-pill" id="bot-lvl-high" onclick="selectBotLevel('high')">75+ баллов</button>
+            </div>
+
+            <div class="bot-bubble user" id="bot-user-choice">Мой уровень: до 50 баллов</div>
+
+            <div class="bot-bubble" id="bot-reply-text">
+              Отлично! В сборнике начните с блока № 1 (задания 1–14, задачи № 1–20 PDF) и шпаргалки по циклам в Python. Это даст первые +20–25 баллов за 4–6 недель.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ФОРМА ЗАПИСИ НА ПРОБНЫЙ УРОК -->
+    <section id="booking" class="band">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Бесплатная диагностика 45 минут</span>
+          <h2>Запись на бесплатный пробный урок</h2>
+          <p class="lede">
+            Оставьте заявку — определим стартовый балл, покажем работу автогрейдера и подберём удобное расписание. Бот пришлёт напоминание за 24 часа и за 1 час до занятия.
+          </p>
+        </div>
+
+        <div class="tile booking-tile card-wrapper reveal">
+          <form id="booking-form" onsubmit="submitBookingForm(event)" novalidate>
+            <div class="field-group">
+              <span class="field-label">Кто оставляет заявку</span>
+              <div class="segmented" role="group" aria-label="Кто оставляет заявку">
+                <button type="button" class="seg-btn is-active" id="role-parent" onclick="setApplicantRole('Родитель')">Родитель</button>
+                <button type="button" class="seg-btn" id="role-student" onclick="setApplicantRole('Ученик')">Ученик</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="book-name">Имя</label>
+                <input type="text" id="book-name" class="input-pill" placeholder="Например: Елена или Максим" autocomplete="name" required>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="book-grade">Класс</label>
+                <select id="book-grade" class="select-pill">
+                  <option value="11 класс" selected>11 класс (ЕГЭ в этом году)</option>
+                  <option value="10 класс">10 класс (ранний старт)</option>
+                  <option value="Выпускник">Выпускник прошлых лет</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="book-package">Интересующий формат</label>
+                <select id="book-package" class="select-pill" onchange="syncPackageFromSelect(this.value)">
+                  <option value="trial">Бесплатный пробный урок (0 ₽)</option>
+                  <option value="8" selected>Пакет 8 уроков (16 000 ₽ · 2 000 ₽/урок)</option>
+                  <option value="16">Пакет 16 уроков (28 800 ₽ · 1 800 ₽/урок)</option>
+                  <option value="1">1 разовый урок (2 300 ₽)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="book-target">Цель на экзамене</label>
+                <select id="book-target" class="select-pill">
+                  <option value="70–79 баллов">70–79 баллов</option>
+                  <option value="80–89 баллов" selected>80–89 баллов</option>
+                  <option value="90+ баллов">90+ баллов</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="book-slot">Удобное время занятий</label>
+                <select id="book-slot" class="select-pill">
+                  <option value="Будни после 16:00 МСК">Будни после 16:00 МСК</option>
+                  <option value="Будни после 18:00 МСК" selected>Будни после 18:00 МСК</option>
+                  <option value="Выходные дни">Выходные дни</option>
+                  <option value="Утренние слоты (ДВ / Сибирь)">Утренние слоты (ДВ / Сибирь)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="book-contact">Telegram или телефон для связи</label>
+                <input type="text" id="book-contact" class="input-pill" placeholder="@username или +7 999 000-00-00" required>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <div class="inline-feedback is-error" id="form-error-msg" role="alert"></div>
+              <button type="submit" class="btn-primary" id="booking-submit-btn">Записаться на бесплатный пробный урок</button>
+            </div>
+          </form>
+
+          <div class="booking-summary-card" id="booking-confirmation" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);flex-wrap:wrap;">
+              <h3 style="font-family:var(--font-headline);font-size:1.375rem;margin:0;">Заявка на пробный урок зафиксирована</h3>
+              <span class="chip chip-positive">Сохранено в заявках</span>
+            </div>
+            <p style="margin:0;color:var(--on-surface-variant);">
+              Анкета сохранена. На бесплатном 45-минутном уроке проверим стартовый уровень, протестируем автогрейдер и согласуем расписание.
+            </p>
+            <div class="summary-grid" id="booking-summary-grid"></div>
+            <div style="display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
+              <button type="button" class="btn-primary btn-sm" onclick="downloadBookingTicket()">Скачать памятку о пробном (.txt)</button>
+              <button type="button" class="btn-secondary btn-sm" id="reset-booking-btn" onclick="resetBookingForm(this)">Изменить или создать новую заявку</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        <strong>ИнфоПрактикум · ЕГЭ по информатике.</strong> Индивидуальная подготовка 10–11 классов к сдаче на 80+ баллов: 2 занятия в неделю, разбор всех 27 заданий, автогрейдер домашних работ и пробные экзамены каждые 3 недели.
+      </p>
+      <p class="footer-note">
+        Приёмная и PDF-сборник «50 задач ЕГЭ с разборами»: Telegram-бот <strong>@ege_inf_check_bot</strong>. Профиль кейсов отражает типовую динамику учеников при регулярном выполнении домашних заданий.
+      </p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const AUTOGRADER_TASKS = {
+      '17': {
+        title: `Задание № 17 — Пары элементов последовательности`,
+        desc: `Определите количество пар соседних элементов файла, в которых хотя бы одно число оканчивается на 3, а сумма квадратов меньше квадрата минимального элемента.`,
+        variants: {
+          buggy: {
+            code: `nums = [int(x) for x in open('17.txt')]\nmn = min(nums)\ncnt = 0\nfor i in range(len(nums) - 1):\n    a, b = nums[i], nums[i + 1]\n    # Ошибка: для отрицательных чисел -13 % 10 == 7!\n    if a % 10 == 3 or b % 10 == 3:\n        if a * a + b * b < mn * mn:\n            cnt += 1\nprint(cnt)`,
+            passed: 4,
+            diagnostic: `Пройдено 4 из 6 тестов. В Python остаток от деления отрицательного числа -13 % 10 равен 7, а не 3. Замените проверку на abs(a) % 10 == 3.`,
+            tests: [
+              { name: `Тест 1 · Базовый пример из условия`, detail: `ожидалось 2, получено 2 · 11 мс`, status: `pass` },
+              { name: `Тест 2 · Граница равенства квадратов`, detail: `ожидалось 5, получено 5 · 12 мс`, status: `pass` },
+              { name: `Тест 3 · Отрицательные числа (например, -13)`, detail: `ожидалось 14, получено 9`, status: `fail` },
+              { name: `Тест 4 · Только положительные числа`, detail: `ожидалось 31, получено 31 · 15 мс`, status: `pass` },
+              { name: `Тест 5 · Отрицательный минимум в файле`, detail: `ожидалось 18, получено 11`, status: `fail` },
+              { name: `Тест 6 · Большой файл (100 000 чисел)`, detail: `ожидалось 412, получено 412 · 42 мс`, status: `pass` }
+            ]
+          },
+          slow: {
+            code: `nums = [int(x) for x in open('17.txt')]\ncnt = 0\nfor i in range(len(nums) - 1):\n    a, b = nums[i], nums[i + 1]\n    if abs(a) % 10 == 3 or abs(b) % 10 == 3:\n        # Ошибка: min(nums) внутри цикла пересчитывается O(N²)\n        if a * a + b * b < min(nums) ** 2:\n            cnt += 1\nprint(cnt)`,
+            passed: 5,
+            diagnostic: `Пройдено 5 из 6 тестов. Вызов min(nums) внутри цикла замедляет программу до квадратичной сложности O(N²). Вынесите вычисление минимума до цикла.`,
+            tests: [
+              { name: `Тест 1 · Базовый пример из условия`, detail: `ожидалось 2, получено 2 · 14 мс`, status: `pass` },
+              { name: `Тест 2 · Граница равенства квадратов`, detail: `ожидалось 5, получено 5 · 15 мс`, status: `pass` },
+              { name: `Тест 3 · Отрицательные числа (например, -13)`, detail: `ожидалось 14, получено 14 · 18 мс`, status: `pass` },
+              { name: `Тест 4 · Только положительные числа`, detail: `ожидалось 31, получено 31 · 22 мс`, status: `pass` },
+              { name: `Тест 5 · Отрицательный минимум в файле`, detail: `ожидалось 18, получено 18 · 19 мс`, status: `pass` },
+              { name: `Тест 6 · Большой файл (100 000 чисел)`, detail: `Time Limit Exceeded (> 2000 мс)`, status: `fail` }
+            ]
+          },
+          ok: {
+            code: `nums = [int(x) for x in open('17.txt')]\nmn2 = min(nums) ** 2\ncnt = 0\nfor i in range(len(nums) - 1):\n    a, b = nums[i], nums[i + 1]\n    if abs(a) % 10 == 3 or abs(b) % 10 == 3:\n        if a * a + b * b < mn2:\n            cnt += 1\nprint(cnt)`,
+            passed: 6,
+            diagnostic: `Отлично! Пройдено 6 из 6 тестов. Учтены отрицательные числа через abs(), а минимум вычислен заранее за линейное время O(N). Задача зачтена.`,
+            tests: [
+              { name: `Тест 1 · Базовый пример из условия`, detail: `ожидалось 2, получено 2 · 10 мс`, status: `pass` },
+              { name: `Тест 2 · Граница равенства квадратов`, detail: `ожидалось 5, получено 5 · 11 мс`, status: `pass` },
+              { name: `Тест 3 · Отрицательные числа (например, -13)`, detail: `ожидалось 14, получено 14 · 12 мс`, status: `pass` },
+              { name: `Тест 4 · Только положительные числа`, detail: `ожидалось 31, получено 31 · 13 мс`, status: `pass` },
+              { name: `Тест 5 · Отрицательный минимум в файле`, detail: `ожидалось 18, получено 18 · 12 мс`, status: `pass` },
+              { name: `Тест 6 · Большой файл (100 000 чисел)`, detail: `ожидалось 412, получено 412 · 38 мс`, status: `pass` }
+            ]
+          }
+        }
+      },
+      '2': {
+        title: `Задание № 2 — Таблица истинности логической функции`,
+        desc: `Постройте таблицу истинности для выражения F = (x ∨ y) ∧ ¬(y ≡ z) ∧ ¬w и выведите строки, на которых F истинно.`,
+        variants: {
+          buggy: {
+            code: `print('x y z w')\nfor x in 0, 1:\n    for y in 0, 1:\n        for z in 0, 1:\n            for w in 0, 1:\n                # Ошибка: нет скобок вокруг (y == z)\n                if (x or y) and not y == z and not w:\n                    print(x, y, z, w)`,
+            passed: 4,
+            diagnostic: `Пройдено 4 из 6 тестов. Из-за приоритета операторов not y == z сработало как (not y) == z вместо not (y == z).`,
+            tests: [
+              { name: `Тест 1 · Проверка заголовка столбцов`, detail: `формат корректен · 5 мс`, status: `pass` },
+              { name: `Тест 2 · Набор (1, 0, 1, 0)`, detail: `ожидалось True, получено True · 6 мс`, status: `pass` },
+              { name: `Тест 3 · Набор (0, 1, 0, 0)`, detail: `ожидалось True, получено True · 6 мс`, status: `pass` },
+              { name: `Тест 4 · Набор (1, 1, 1, 0)`, detail: `ожидалось False, получено True`, status: `fail` },
+              { name: `Тест 5 · Набор (1, 0, 0, 0)`, detail: `ожидалось True, получено False`, status: `fail` },
+              { name: `Тест 6 · Проверка w = 1`, detail: `строки с w=1 отброшены · 7 мс`, status: `pass` }
+            ]
+          },
+          slow: {
+            code: `from itertools import product\nprint('x y z w')\nfor x, y, z, w in product([0, 1], repeat=4):\n    if (x or y) and (y != z) and (not w):\n        # Пропущен вывод z на двух строках при отладке\n        if x + y + z + w > 0:\n            print(x, y, w)`,
+            passed: 5,
+            diagnostic: `Пройдено 5 из 6 тестов. Логика функции верна, но при печати потерян один из столбцов — проверьте аргументы print(x, y, z, w).`,
+            tests: [
+              { name: `Тест 1 · Заголовок таблицы`, detail: `формат корректен · 6 мс`, status: `pass` },
+              { name: `Тест 2 · Вычисление дизъюнкции`, detail: `совпадение · 6 мс`, status: `pass` },
+              { name: `Тест 3 · Инверсия эквивалентности`, detail: `совпадение · 6 мс`, status: `pass` },
+              { name: `Тест 4 · Количество истинных строк`, detail: `4 строки найдены · 7 мс`, status: `pass` },
+              { name: `Тест 5 · Фильтрация w = 0`, detail: `совпадение · 7 мс`, status: `pass` },
+              { name: `Тест 6 · Число столбцов вывода`, detail: `ожидалось 4 столбца, выведено 3`, status: `fail` }
+            ]
+          },
+          ok: {
+            code: `print('x y z w')\nfor x in 0, 1:\n    for y in 0, 1:\n        for z in 0, 1:\n            for w in 0, 1:\n                f = (x or y) and (not (y == z)) and (not w)\n                if f:\n                    print(x, y, z, w)`,
+            passed: 6,
+            diagnostic: `Пройдено 6 из 6 тестов. Все скобки расставлены верно, таблица полностью совпадает с эталонной. Можно переходить к сопоставлению столбцов.`,
+            tests: [
+              { name: `Тест 1 · Заголовок таблицы`, detail: `x y z w · 5 мс`, status: `pass` },
+              { name: `Тест 2 · Набор (1, 0, 1, 0)`, detail: `выведен корректно · 5 мс`, status: `pass` },
+              { name: `Тест 3 · Набор (0, 1, 0, 0)`, detail: `выведен корректно · 5 мс`, status: `pass` },
+              { name: `Тест 4 · Набор (1, 1, 1, 0)`, detail: `корректно исключён · 6 мс`, status: `pass` },
+              { name: `Тест 5 · Набор (1, 0, 0, 0)`, detail: `выведен корректно · 6 мс`, status: `pass` },
+              { name: `Тест 6 · Число столбцов и строк`, detail: `ровно 4 строки по 4 столбца · 6 мс`, status: `pass` }
+            ]
+          }
+        }
+      },
+      '25': {
+        title: `Задание № 25 — Маски чисел и сумма делителей`,
+        desc: `Найдите все натуральные числа до 10⁸, соответствующие маске 12?3*45, которые делятся на 191 без остатка.`,
+        variants: {
+          buggy: {
+            code: `from fnmatch import fnmatch\nfor n in range(191, 10**7, 191):\n    # Ошибка: верхняя граница должна быть 10**8\n    if fnmatch(str(n), '12?3*45'):\n        print(n, n // 191)`,
+            passed: 4,
+            diagnostic: `Пройдено 4 из 6 тестов. Диапазон range обрезан на 10⁷ вместо 10⁸, поэтому потеряны восьмизначные числа, подходящие под маску.`,
+            tests: [
+              { name: `Тест 1 · Кратность 191`, detail: `шаг цикла верен · 8 мс`, status: `pass` },
+              { name: `Тест 2 · Совпадение маски с '?'`, detail: `7-значные найдены · 15 мс`, status: `pass` },
+              { name: `Тест 3 · Пустой символ вместо '*'`, detail: `120345 проверено · 14 мс`, status: `pass` },
+              { name: `Тест 4 · Формат вывода (число и частное)`, detail: `совпадает · 14 мс`, status: `pass` },
+              { name: `Тест 5 · 8-значные числа до 10⁸`, detail: `не найдены числа вида 12x3yy45`, status: `fail` },
+              { name: `Тест 6 · Максимальное число в ответе`, detail: `пропущена верхняя граница`, status: `fail` }
+            ]
+          },
+          slow: {
+            code: `from fnmatch import fnmatch\n# Ошибка: перебор с шагом 1 вместо шага 191\nfor n in range(120345, 10**8):\n    if n % 191 == 0 and fnmatch(str(n), '12?3*45'):\n        print(n, n // 191)`,
+            passed: 5,
+            diagnostic: `Пройдено 5 из 6 тестов. Перебор всех чисел подряд с шагом 1 выполняется слишком долго. Используйте шаг 191 в range().`,
+            tests: [
+              { name: `Тест 1 · Кратность 191`, detail: `проверяется · 12 мс`, status: `pass` },
+              { name: `Тест 2 · Малые числа маски`, detail: `совпадение · 28 мс`, status: `pass` },
+              { name: `Тест 3 · Пустой символ вместо '*'`, detail: `совпадение · 29 мс`, status: `pass` },
+              { name: `Тест 4 · Формат вывода`, detail: `совпадение · 30 мс`, status: `pass` },
+              { name: `Тест 5 · Корректность 8-значных ответов`, detail: `логика верна`, status: `pass` },
+              { name: `Тест 6 · Лимит времени на 10⁸`, detail: `Time Limit Exceeded (11.4 сек)`, status: `fail` }
+            ]
+          },
+          ok: {
+            code: `from fnmatch import fnmatch\nfor n in range(191, 10**8, 191):\n    if fnmatch(str(n), '12?3*45'):\n        print(n, n // 191)`,
+            passed: 6,
+            diagnostic: `Пройдено 6 из 6 тестов за 180 мс! Шаг 191 сокращает перебор в 191 раз, а fnmatch точно проверяет маску до 10⁸.`,
+            tests: [
+              { name: `Тест 1 · Кратность 191`, detail: `шаг 191 · 4 мс`, status: `pass` },
+              { name: `Тест 2 · Совпадение маски с '?'`, detail: `все числа найдены · 22 мс`, status: `pass` },
+              { name: `Тест 3 · Пустой символ вместо '*'`, detail: `учтено · 24 мс`, status: `pass` },
+              { name: `Тест 4 · Формат вывода`, detail: `число и n // 191 · 25 мс`, status: `pass` },
+              { name: `Тест 5 · 8-значные числа до 10⁸`, detail: `полный ответ · 89 мс`, status: `pass` },
+              { name: `Тест 6 · Лимит времени на 10⁸`, detail: `выполнено за 180 мс`, status: `pass` }
+            ]
+          }
+        }
+      }
+    };
+
+    const CASES_DATA = {
+      anya: {
+        title: `Аня, 11 класс: рост с 54 до 88 баллов за 5 месяцев`,
+        delta: `+34 балла`,
+        seriesLabel: `Аня (54 → 88)`,
+        labels: [`Старт`, `3 нед.`, `6 нед.`, `9 нед.`, `12 нед.`, `15 нед.`, `18 нед.`, `ЕГЭ`],
+        scores: [54, 60, 66, 72, 77, 82, 85, 88],
+        detail: `<strong>Точка А:</strong> путаница в логических выражениях (№ 15) и отсутствие системного подхода к задачам 24–27. <strong>Что сработало:</strong> 2 урока в неделю по пакету на 16 занятий и более 320 решённых задач в автогрейдере. <strong>Итог ЕГЭ:</strong> 88 баллов.`
+      },
+      dmitry: {
+        title: `Дмитрий, 11 класс: рост с 38 до 82 баллов за 7 месяцев`,
+        delta: `+44 балла`,
+        seriesLabel: `Дмитрий (38 → 82)`,
+        labels: [`Старт`, `3 нед.`, `6 нед.`, `9 нед.`, `12 нед.`, `15 нед.`, `18 нед.`, `ЕГЭ`],
+        scores: [38, 46, 54, 62, 68, 74, 79, 82],
+        detail: `<strong>Точка А:</strong> слабый синтаксис Python и ошибки по невнимательности в первой части. <strong>Что сработало:</strong> регулярные пробники каждые 3 недели помогли натренировать тайминг и довести задания 1–25 до автоматизма. <strong>Итог ЕГЭ:</strong> 82 балла.`
+      },
+      sofia: {
+        title: `София, 11 класс: рост с 67 до 93 баллов за 4 месяца`,
+        delta: `+26 баллов`,
+        seriesLabel: `София (67 → 93)`,
+        labels: [`Старт`, `3 нед.`, `6 нед.`, `9 нед.`, `12 нед.`, `15 нед.`, `ЕГЭ`],
+        scores: [67, 73, 78, 83, 87, 90, 93],
+        detail: `<strong>Точка А:</strong> базовую часть решала уверенно, но упиралась в потолок на № 24, 26 и 27 из-за неэффективных алгоритмов. <strong>Что сработало:</strong> акцент на алгоритмическую оптимизацию в автогрейдере с лимитом времени. <strong>Итог ЕГЭ:</strong> 93 балла.`
+      },
+      artem: {
+        title: `Артём, 11 класс: рост с 46 до 84 баллов за 6 месяцев`,
+        delta: `+38 баллов`,
+        seriesLabel: `Артём (46 → 84)`,
+        labels: [`Старт`, `3 нед.`, `6 нед.`, `9 нед.`, `12 нед.`, `15 нед.`, `18 нед.`, `ЕГЭ`],
+        scores: [46, 53, 60, 67, 73, 78, 81, 84],
+        detail: `<strong>Точка А:</strong> откладывал домашнюю работу из-за страха перед сложным кодом. <strong>Что сработало:</strong> быстрая проверка автотестами снимала барьер, а родители получали спокойные еженедельные сводки прогресса. <strong>Итог ЕГЭ:</strong> 84 балла.`
+      }
+    };
+
+    const BOT_REPLIES = {
+      base: {
+        userText: `Мой уровень: до 50 баллов`,
+        replyText: `Отлично! В сборнике начните с блока № 1 (задания 1–14, задачи № 1–20 PDF) и шпаргалки по циклам в Python. Это даст первые +20–25 баллов за 4–6 недель.`
+      },
+      mid: {
+        userText: `Мой уровень: 50–75 баллов`,
+        replyText: `Хорошая база! Открывайте сразу разборы № 15, 17, 19–23 в середине PDF — там показаны универсальные шаблоны кода, которые выводят на стабильные 80+ баллов.`
+      },
+      high: {
+        userText: `Мой уровень: 75+ баллов`,
+        replyText: `Супер старт! Смотрите вторую половину PDF (задачи № 36–50): ловушки в № 24, сортировки в № 26 и оптимизация № 27 без таймаута.`
+      }
+    };
+
+    const TARIFF_LABELS = {
+      trial: `Бесплатный пробный урок (0 ₽)`,
+      '1': `1 разовый урок (2 300 ₽)`,
+      '8': `Пакет 8 уроков (16 000 ₽ · 2 000 ₽/урок)`,
+      '16': `Пакет 16 уроков (28 800 ₽ · 1 800 ₽/урок)`
+    };
+
+    let appState = {
+      agTask: '17',
+      agVariant: 'buggy',
+      agTested: false,
+      calcScore: 54,
+      calcTarget: 88,
+      calcMonths: 6,
+      calcFreq: 2,
+      selectedTariff: '8',
+      selectedCase: 'anya',
+      botLevel: 'base',
+      applicantRole: 'Родитель',
+      bookingSubmitted: null
+    };
+
+    let casesChart = null;
+    let testRunTimer = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful noop if host rejects transient write
+        }
+      }
+    }
+
+    // --- Autograder Logic ---
+    function selectAutograderTask(taskId) {
+      if (!AUTOGRADER_TASKS[taskId]) return;
+      appState.agTask = taskId;
+      appState.agTested = false;
+      renderAutograder();
+      persistState();
+    }
+
+    function selectCodeVariant(variantId) {
+      appState.agVariant = variantId;
+      appState.agTested = false;
+      renderAutograder();
+      persistState();
+    }
+
+    function renderAutograder() {
+      const task = AUTOGRADER_TASKS[appState.agTask];
+      const variant = task.variants[appState.agVariant];
+      if (!task || !variant) return;
+
+      ['17', '2', '25'].forEach(id => {
+        const btn = document.getElementById(`tab-task-${id}`);
+        if (btn) btn.classList.toggle('is-active', id === appState.agTask);
+      });
+
+      ['buggy', 'slow', 'ok'].forEach(v => {
+        const btn = document.getElementById(`var-btn-${v}`);
+        if (btn) btn.classList.toggle('is-active', v === appState.agVariant);
+      });
+
+      const titleEl = document.getElementById('ag-task-title');
+      const descEl = document.getElementById('ag-task-desc');
+      const codeEl = document.getElementById('ag-code-view');
+      const listEl = document.getElementById('ag-test-list');
+      const chipEl = document.getElementById('ag-summary-chip');
+      const diagEl = document.getElementById('ag-diagnostic-box');
+
+      if (titleEl) titleEl.textContent = task.title;
+      if (descEl) descEl.textContent = task.desc;
+      if (codeEl) codeEl.textContent = variant.code;
+
+      if (listEl) {
+        listEl.innerHTML = variant.tests.map((t, idx) => {
+          const statusClass = appState.agTested ? t.status : 'wait';
+          const statusText = appState.agTested ? (t.status === 'pass' ? 'PASSED' : 'FAILED') : 'ОЖИДАЕТ';
+          const detailText = appState.agTested ? t.detail : `набор данных #${idx + 1}`;
+          return `
+            <div class="test-row">
+              <div class="test-row-info">
+                <span class="test-name">${t.name}</span>
+                <span class="test-detail">${detailText}</span>
+              </div>
+              <span class="test-status ${statusClass}">${statusText}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (chipEl) {
+        chipEl.className = 'chip';
+        if (!appState.agTested) {
+          chipEl.textContent = `Готово к запуску`;
+        } else if (variant.passed === 6) {
+          chipEl.classList.add('chip-positive');
+          chipEl.textContent = `Прошло 6 из 6 тестов`;
+        } else {
+          chipEl.classList.add('chip-warning');
+          chipEl.textContent = `Прошло ${variant.passed} из 6 тестов`;
+        }
+      }
+
+      if (diagEl) {
+        diagEl.className = 'diagnostic-box';
+        if (!appState.agTested) {
+          diagEl.textContent = `Нажмите «Запустить автопроверку», чтобы увидеть, как система мгновенно находит ошибку в граничном условии или скорости алгоритма.`;
+        } else if (variant.passed === 6) {
+          diagEl.classList.add('is-pass');
+          diagEl.textContent = variant.diagnostic;
+        } else {
+          diagEl.classList.add('is-error');
+          diagEl.textContent = variant.diagnostic;
+        }
+      }
+    }
+
+    function runAutograderTests() {
+      const btn = document.getElementById('ag-run-btn');
+      const chipEl = document.getElementById('ag-summary-chip');
+      if (testRunTimer) clearTimeout(testRunTimer);
+
+      if (btn) btn.disabled = true;
+      if (chipEl) {
+        chipEl.className = 'chip';
+        chipEl.textContent = `Выполняется pytest…`;
+      }
+
+      testRunTimer = setTimeout(() => {
+        appState.agTested = true;
+        if (btn) btn.disabled = false;
+        renderAutograder();
+        persistState();
+      }, 260);
+    }
+
+    // --- Calculator Logic ---
+    function syncScoreFromSlider(val) {
+      const num = Math.max(0, Math.min(92, parseInt(val, 10) || 0));
+      appState.calcScore = num;
+      const inputEl = document.getElementById('calc-score-input');
+      if (inputEl) inputEl.value = num;
+      updateCalculator();
+      persistState();
+    }
+
+    function syncScoreFromNumber(val) {
+      const num = Math.max(0, Math.min(92, parseInt(val, 10) || 0));
+      appState.calcScore = num;
+      const sliderEl = document.getElementById('calc-score-slider');
+      if (sliderEl) sliderEl.value = num;
+      updateCalculator();
+      persistState();
+    }
+
+    function syncMonthsFromSlider(val) {
+      const num = Math.max(2, Math.min(9, parseInt(val, 10) || 6));
+      appState.calcMonths = num;
+      const inputEl = document.getElementById('calc-months-input');
+      if (inputEl) inputEl.value = num;
+      updateCalculator();
+      persistState();
+    }
+
+    function syncMonthsFromNumber(val) {
+      const num = Math.max(2, Math.min(9, parseInt(val, 10) || 6));
+      appState.calcMonths = num;
+      const sliderEl = document.getElementById('calc-months-slider');
+      if (sliderEl) sliderEl.value = num;
+      updateCalculator();
+      persistState();
+    }
+
+    function setTargetScore(score) {
+      appState.calcTarget = score;
+      updateCalculator();
+      persistState();
+    }
+
+    function setLessonFreq(freq) {
+      appState.calcFreq = freq;
+      updateCalculator();
+      persistState();
+    }
+
+    function getRecommendedPackageId() {
+      const totalLessons = Math.round(appState.calcMonths * 4.3 * appState.calcFreq);
+      return totalLessons >= 16 ? '16' : '8';
+    }
+
+    function updateCalculator() {
+      [75, 80, 88, 95].forEach(t => {
+        const btn = document.getElementById(`target-${t}`);
+        if (btn) btn.classList.toggle('is-active', t === appState.calcTarget);
+      });
+      [2, 3].forEach(f => {
+        const btn = document.getElementById(`freq-${f}`);
+        if (btn) btn.classList.toggle('is-active', f === appState.calcFreq);
+      });
+
+      const current = appState.calcScore;
+      const target = Math.max(current + 4, appState.calcTarget);
+      const boundedTarget = Math.min(100, target);
+      const delta = boundedTarget - current;
+      const totalLessons = Math.round(appState.calcMonths * 4 * appState.calcFreq);
+      const totalMocks = Math.max(2, Math.round((appState.calcMonths * 4.3) / 3));
+      const totalTasks = totalLessons * 8;
+
+      let focusBlock = `№ 1–23`;
+      if (current >= 60) focusBlock = `№ 19–27`;
+      else if (current >= 40) focusBlock = `№ 15–27`;
+
+      const recPkg = getRecommendedPackageId();
+      const recTitle = recPkg === '16'
+        ? `Оптимально: Пакет 16 уроков (1 800 ₽ / занятие)`
+        : `Оптимально: Пакет 8 уроков (2 000 ₽ / занятие)`;
+      const recDesc = recPkg === '16'
+        ? `Экономия 8 000 ₽ на каждых 16 занятиях по сравнению с разовой оплатой.`
+        : `Экономия 2 400 ₽ в месяц, комфортный график по 2 урока в неделю.`;
+
+      const routeEl = document.getElementById('calc-route-headline');
+      const deltaEl = document.getElementById('calc-delta-badge');
+      const lessonsEl = document.getElementById('calc-total-lessons');
+      const mocksEl = document.getElementById('calc-total-mocks');
+      const tasksEl = document.getElementById('calc-total-tasks');
+      const focusEl = document.getElementById('calc-focus-block');
+      const recTitleEl = document.getElementById('calc-rec-title');
+      const recDescEl = document.getElementById('calc-rec-desc');
+
+      if (routeEl) routeEl.textContent = `${current} → ${boundedTarget} баллов`;
+      if (deltaEl) deltaEl.textContent = `+${delta} баллов за ${appState.calcMonths} мес.`;
+      if (lessonsEl) lessonsEl.textContent = `${totalLessons} уроков`;
+      if (mocksEl) mocksEl.textContent = `${totalMocks} пробников`;
+      if (tasksEl) tasksEl.textContent = `~${totalTasks} задач`;
+      if (focusEl) focusEl.textContent = focusBlock;
+      if (recTitleEl) recTitleEl.textContent = recTitle;
+      if (recDescEl) recDescEl.textContent = recDesc;
+    }
+
+    function applyCalculatedPlan() {
+      const recPkg = getRecommendedPackageId();
+      selectTariff(recPkg);
+      const bookTarget = document.getElementById('book-target');
+      if (bookTarget) {
+        if (appState.calcTarget >= 90) bookTarget.value = `90+ баллов`;
+        else if (appState.calcTarget >= 80) bookTarget.value = `80–89 баллов`;
+        else bookTarget.value = `70–79 баллов`;
+      }
+      const bookingSection = document.getElementById('booking');
+      if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- Tariffs Logic ---
+    function selectTariff(pkgId) {
+      if (!TARIFF_LABELS[pkgId]) return;
+      appState.selectedTariff = pkgId;
+      ['trial', '1', '8', '16'].forEach(id => {
+        const card = document.getElementById(`tariff-card-${id}`);
+        if (card) card.classList.toggle('is-selected', id === pkgId);
+      });
+      const pkgSelect = document.getElementById('book-package');
+      if (pkgSelect) pkgSelect.value = pkgId;
+      persistState();
+    }
+
+    function chooseTariffAndScroll(pkgId, event) {
+      if (event) event.stopPropagation();
+      selectTariff(pkgId);
+      const bookingSection = document.getElementById('booking');
+      if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function syncPackageFromSelect(pkgId) {
+      selectTariff(pkgId);
+    }
+
+    // --- Cases & Chart.js ---
+    function selectCase(caseId) {
+      if (!CASES_DATA[caseId]) return;
+      appState.selectedCase = caseId;
+      renderCaseView();
+      persistState();
+    }
+
+    function renderCaseView() {
+      const data = CASES_DATA[appState.selectedCase];
+      if (!data) return;
+
+      ['anya', 'dmitry', 'sofia', 'artem'].forEach(id => {
+        const btn = document.getElementById(`case-btn-${id}`);
+        if (btn) btn.classList.toggle('is-selected', id === appState.selectedCase);
+      });
+
+      const headingEl = document.getElementById('chart-case-heading');
+      const deltaEl = document.getElementById('chart-case-delta');
+      const detailEl = document.getElementById('case-detail-text');
+
+      if (headingEl) headingEl.textContent = data.title;
+      if (deltaEl) deltaEl.textContent = data.delta;
+      if (detailEl) detailEl.innerHTML = data.detail;
+
+      updateCasesChart(data);
+    }
+
+    function updateCasesChart(data) {
+      const canvas = document.getElementById('cases-chart');
+      if (!canvas || typeof window.Chart === 'undefined') return;
+
+      const primaryColor = getCssToken('--data-1');
+      const targetColor = getCssToken('--data-2');
+      const textColor = getCssToken('--on-surface-variant');
+      const gridColor = getCssToken('--outline-variant');
+      const primarySoft = getCssToken('--primary-container');
+
+      const targetLine = data.labels.map(() => 80);
+
+      if (casesChart) {
+        casesChart.data.labels = data.labels;
+        casesChart.data.datasets[0].label = data.seriesLabel;
+        casesChart.data.datasets[0].data = data.scores;
+        casesChart.data.datasets[1].data = targetLine;
+        casesChart.update();
+        return;
+      }
+
+      casesChart = new window.Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: data.labels,
+          datasets: [
+            {
+              label: data.seriesLabel,
+              data: data.scores,
+              borderColor: primaryColor,
+              backgroundColor: primarySoft,
+              borderWidth: 3,
+              tension: 0.25,
+              fill: true,
+              pointRadius: data.scores.map((_, i) => (i === data.scores.length - 1 ? 6 : 4)),
+              pointBackgroundColor: primaryColor
+            },
+            {
+              label: `Цель 80 баллов`,
+              data: targetLine,
+              borderColor: targetColor,
+              borderWidth: 2,
+              borderDash: [6, 5],
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: textColor,
+                usePointStyle: true,
+                boxWidth: 8,
+                font: { family: getCssToken('--font-body'), size: 12 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y} б.`
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 20,
+              max: 100,
+              grid: { color: gridColor },
+              border: { display: false },
+              ticks: {
+                color: textColor,
+                stepSize: 20,
+                callback: (v) => `${v} б.`
+              }
+            },
+            x: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: { color: textColor }
+            }
+          }
+        }
+      });
+    }
+
+    // --- Lead Magnet & Bot Simulator ---
+    function selectBotLevel(lvl) {
+      if (!BOT_REPLIES[lvl]) return;
+      appState.botLevel = lvl;
+      ['base', 'mid', 'high'].forEach(id => {
+        const btn = document.getElementById(`bot-lvl-${id}`);
+        if (btn) btn.classList.toggle('is-active', id === lvl);
+      });
+      const userEl = document.getElementById('bot-user-choice');
+      const replyEl = document.getElementById('bot-reply-text');
+      if (userEl) userEl.textContent = BOT_REPLIES[lvl].userText;
+      if (replyEl) replyEl.textContent = BOT_REPLIES[lvl].replyText;
+      persistState();
+    }
+
+    function copyBotHandle() {
+      const handle = `@ege_inf_check_bot`;
+      const feedbackEl = document.getElementById('bot-copy-feedback');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(handle).then(() => {
+          if (feedbackEl) feedbackEl.textContent = `Скопировано: ${handle} — вставьте в поиск Telegram, чтобы забрать PDF.`;
+        }).catch(() => {
+          if (feedbackEl) feedbackEl.textContent = `Откройте Telegram и найдите бота по имени ${handle}.`;
+        });
+      } else if (feedbackEl) {
+        feedbackEl.textContent = `Откройте Telegram и найдите бота по имени ${handle}.`;
+      }
+    }
+
+    function downloadDemoChecklist() {
+      const content = [
+        `ИНФОПРАКТИКУМ · ДЕМО-ПАМЯТКА «50 ЗАДАЧ ЕГЭ С РАЗБОРАМИ»`,
+        `Полный PDF доступен в Telegram-боте: @ege_inf_check_bot`,
+        ``,
+        `1. Задание № 2 (Логика): Всегда берите полные скобки вокруг (y == z) при отрицании.`,
+        `2. Задание № 14 (Системы счисления): Переводите числа через while x > 0: d = x % base; x //= base.`,
+        `3. Задание № 17 (Последовательности): Для отрицательных чисел используйте abs(a) % 10.`,
+        `4. Задание № 24 (Строки): Заменяйте группы нежелательных символов на пробелы и делайте split().`,
+        `5. Задание № 27 (Оптимизация): Не вкладывайте циклы и min()/max() по всему массиву внутрь перебора.`,
+        ``,
+        `Запись на бесплатный пробный урок (диагностика + автогрейдер): @ege_inf_check_bot`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'ege_informatika_5_demo_zadach.txt'
+        });
+      }
+      const feedbackEl = document.getElementById('bot-copy-feedback');
+      if (feedbackEl) feedbackEl.textContent = `Демо-конспект сохранён в файл ege_informatika_5_demo_zadach.txt.`;
+    }
+
+    // --- Booking Form ---
+    function setApplicantRole(role) {
+      appState.applicantRole = role;
+      const parentBtn = document.getElementById('role-parent');
+      const studentBtn = document.getElementById('role-student');
+      if (parentBtn) parentBtn.classList.toggle('is-active', role === 'Родитель');
+      if (studentBtn) studentBtn.classList.toggle('is-active', role === 'Ученик');
+      persistState();
+    }
+
+    function submitBookingForm(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('book-name');
+      const gradeEl = document.getElementById('book-grade');
+      const pkgEl = document.getElementById('book-package');
+      const targetEl = document.getElementById('book-target');
+      const slotEl = document.getElementById('book-slot');
+      const contactEl = document.getElementById('book-contact');
+      const errEl = document.getElementById('form-error-msg');
+
+      if (!nameEl || !contactEl) return;
+
+      const nameVal = nameEl.value.trim();
+      const contactVal = contactEl.value.trim();
+
+      nameEl.classList.remove('is-error');
+      contactEl.classList.remove('is-error');
+      if (errEl) errEl.textContent = ``;
+
+      if (nameVal.length < 2) {
+        nameEl.classList.add('is-error');
+        nameEl.focus();
+        if (errEl) errEl.textContent = `Укажите имя (минимум 2 символа), чтобы мы знали, как к вам обращаться.`;
+        return;
+      }
+
+      if (contactVal.length < 4) {
+        contactEl.classList.add('is-error');
+        contactEl.focus();
+        if (errEl) errEl.textContent = `Укажите Telegram (@username) или номер телефона для подтверждения пробного урока.`;
+        return;
+      }
+
+      appState.bookingSubmitted = {
+        role: appState.applicantRole,
+        name: nameVal,
+        grade: gradeEl ? gradeEl.value : `11 класс`,
+        pkg: pkgEl ? pkgEl.value : appState.selectedTariff,
+        target: targetEl ? targetEl.value : `80–89 баллов`,
+        slot: slotEl ? slotEl.value : `Будни после 18:00 МСК`,
+        contact: contactVal,
+        timestamp: new Date().toLocaleDateString('ru-RU')
+      };
+
+      renderBookingState();
+      persistState();
+    }
+
+    function renderBookingState() {
+      const formEl = document.getElementById('booking-form');
+      const confEl = document.getElementById('booking-confirmation');
+      const gridEl = document.getElementById('booking-summary-grid');
+
+      if (!formEl || !confEl) return;
+
+      if (!appState.bookingSubmitted) {
+        formEl.style.display = 'block';
+        confEl.style.display = 'none';
+        return;
+      }
+
+      const b = appState.bookingSubmitted;
+      formEl.style.display = 'none';
+      confEl.style.display = 'flex';
+
+      if (gridEl) {
+        const esc = (str) => String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+        gridEl.innerHTML = `
+          <div><div class="summary-item-label">Заявка от</div><div class="summary-item-val">${esc(b.role)}: ${esc(b.name)}</div></div>
+          <div><div class="summary-item-label">Класс</div><div class="summary-item-val">${esc(b.grade)}</div></div>
+          <div><div class="summary-item-label">Выбранный тариф</div><div class="summary-item-val">${esc(TARIFF_LABELS[b.pkg] || b.pkg)}</div></div>
+          <div><div class="summary-item-label">Цель и слот</div><div class="summary-item-val">${esc(b.target)} · ${esc(b.slot)}</div></div>
+          <div><div class="summary-item-label">Контакт</div><div class="summary-item-val">${esc(b.contact)}</div></div>
+          <div><div class="summary-item-label">Напоминания</div><div class="summary-item-val">За 24 ч и за 1 ч до урока</div></div>
+        `;
+      }
+    }
+
+    function resetBookingForm(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Нажмите ещё раз, чтобы изменить заявку`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Изменить или создать новую заявку`;
+      }
+      appState.bookingSubmitted = null;
+      renderBookingState();
+      persistState();
+    }
+
+    function downloadBookingTicket() {
+      if (!appState.bookingSubmitted) return;
+      const b = appState.bookingSubmitted;
+      const text = [
+        `ПАМЯТКА УЧАСТНИКА · ПРОБНЫЙ УРОК ПО ИНФОРМАТИКЕ (ЕГЭ 80+)`,
+        `Дата заявки: ${b.timestamp}`,
+        `Участник: ${b.name} (${b.role}, ${b.grade})`,
+        `Формат: ${TARIFF_LABELS[b.pkg] || b.pkg}`,
+        `Цель: ${b.target}`,
+        `Удобное время: ${b.slot}`,
+        `Контакт: ${b.contact}`,
+        ``,
+        `Что будет на 45-минутном пробном уроке:`,
+        `1. Быстрая диагностика уровня по ключевым заданиям ЕГЭ.`,
+        `2. Тест-драйв автогрейдера домашних заданий на Python.`,
+        `3. Пошаговый план подготовки с пробниками каждые 3 недели.`,
+        `Telegram-бот приёмной: @ege_inf_check_bot`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'pamyatka_probnyi_urok_ege.txt'
+        });
+      }
+    }
+
+    // --- Scroll Reveal ---
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(el => obs.observe(el));
+    }
+
+    // --- Init ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      const scoreSlider = document.getElementById('calc-score-slider');
+      const scoreInput = document.getElementById('calc-score-input');
+      const monthsSlider = document.getElementById('calc-months-slider');
+      const monthsInput = document.getElementById('calc-months-input');
+      if (scoreSlider) scoreSlider.value = appState.calcScore;
+      if (scoreInput) scoreInput.value = appState.calcScore;
+      if (monthsSlider) monthsSlider.value = appState.calcMonths;
+      if (monthsInput) monthsInput.value = appState.calcMonths;
+
+      renderAutograder();
+      updateCalculator();
+      selectTariff(appState.selectedTariff);
+      selectBotLevel(appState.botLevel);
+      setApplicantRole(appState.applicantRole);
+      renderBookingState();
+      renderCaseView();
+      initRevealObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>ЕГЭ по информатике на 80+ — Методика Сергея Шевцова × Автогрейдер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Brand palette: deep emerald-obsidian & mint (adapted from Aurora) */
+      --background: #07130f;
+      --surface-container-low: #0b1b15;
+      --surface-container: #0f241c;
+      --surface-container-high: #153126;
+      --surface-code: #050d0a;
+
+      /* Text */
+      --on-surface: #eaf4ef;
+      --on-surface-variant: #95b5a6;
+
+      /* Borders */
+      --outline: #2e5948;
+      --outline-variant: #1b3a2e;
+
+      /* Accents */
+      --primary: #34e0a1;
+      --on-primary: #04150e;
+      --primary-container: #113b2b;
+      --on-primary-container: #b9fae0;
+      --secondary: #53806e;
+      --tertiary: #6ff7c5;
+      --error: #f87171;
+      --on-error: #1f0707;
+
+      /* Data series */
+      --data-1: #34e0a1;
+      --data-2: #6ff7c5;
+      --data-3: #f0b954;
+      --data-4: #f87171;
+      --data-context: #35594b;
+
+      /* Fonts */
+      --font-headline: 'Onest', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-top: #122920;
+      --panel-bottom: #0b1b15;
+      --panel-gradient: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%);
+      --hero-glow: radial-gradient(ellipse 70% 50% at 75% 15%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.04em;
+      --mint-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --mint-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --amber-border: color-mix(in srgb, var(--data-3) 38%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 13%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 38%, transparent);
+
+      /* Shared tokens */
+      --positive: #34e0a1;
+      --warning: #f0b954;
+      --focus: #34e0a1;
+
+      /* Type scale (Narrative with dense tool moments) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-shell {
+      background-image: var(--hero-glow);
+      min-height: 100vh;
+    }
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-md) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header navigation */
+    .site-header {
+      border-bottom: var(--hairline);
+      background: color-mix(in srgb, var(--background) 88%, var(--surface-container));
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--primary);
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .section-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tonal mineral panel */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-highlight {
+      background: var(--panel-gradient);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.7rem var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--tertiary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--mint-border);
+    }
+    .btn-ghost:hover {
+      background-color: var(--mint-tint);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Status chips */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--mint-tint);
+      color: var(--primary);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--rounded);
+      padding: 0.25rem var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .status-chip.is-amber {
+      background: var(--amber-tint);
+      color: var(--warning);
+      border-color: var(--amber-border);
+    }
+    .status-chip.is-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    /* 1. Hero section */
+    .hero-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+      padding-top: var(--space-md);
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      border: 1px solid var(--mint-border);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+    .hero-accent {
+      color: var(--primary);
+    }
+    .hero-desc {
+      color: var(--on-surface-variant);
+      font-size: 1.0625rem;
+      max-width: 58ch;
+      margin: 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      width: 100%;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--on-surface);
+    }
+    .trust-sep {
+      color: var(--outline);
+    }
+    .hero-proof-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .compare-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+    }
+    .compare-box.is-win {
+      border-color: var(--mint-border);
+      background: color-mix(in srgb, var(--primary) 6%, var(--background));
+    }
+    .compare-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .compare-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .hero-mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-metric {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .mini-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2. Autograder simulator */
+    .grader-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .grader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+    .mode-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .code-well {
+      background: var(--surface-code);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+    .code-line {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: 0 var(--space-xs);
+      border-radius: 3px;
+      white-space: pre;
+    }
+    .code-line.is-bug {
+      background: var(--error-tint);
+      border-left: 2px solid var(--error);
+    }
+    .code-line.is-warn {
+      background: var(--amber-tint);
+      border-left: 2px solid var(--warning);
+    }
+    .code-line.is-good {
+      background: var(--mint-tint);
+      border-left: 2px solid var(--primary);
+    }
+    .line-num {
+      color: var(--secondary);
+      user-select: none;
+      text-align: right;
+    }
+    .tok-kw { color: var(--primary); font-weight: 600; }
+    .tok-fn { color: var(--tertiary); }
+    .tok-str { color: var(--data-3); }
+    .tok-cm { color: var(--on-surface-variant); font-style: italic; }
+    .tok-num { color: var(--on-primary-container); }
+
+    .console-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .test-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+    }
+    .test-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0.45rem var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      transition: border-color var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .test-item.is-pass { border-color: var(--mint-border); }
+    .test-item.is-fail { border-color: var(--error-border); }
+    .test-item.is-tle { border-color: var(--amber-border); }
+    .test-badge-pass { color: var(--primary); font-weight: 600; }
+    .test-badge-fail { color: var(--error); font-weight: 600; }
+    .test-badge-tle { color: var(--warning); font-weight: 600; }
+    .test-badge-wait { color: var(--on-surface-variant); }
+
+    .mentor-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border-left: 3px solid var(--primary);
+      font-size: 0.9rem;
+    }
+    .mentor-feedback.is-error { border-left-color: var(--error); }
+    .mentor-feedback.is-warn { border-left-color: var(--warning); }
+    .mentor-feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      font-size: 0.95rem;
+    }
+
+    /* 3. Trajectory calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .calc-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .slider-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+    .slider-readout {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--on-primary);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--on-primary);
+      cursor: pointer;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .preset-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .preset-chip:hover, .preset-chip.is-active {
+      border-color: var(--primary);
+      color: var(--on-surface);
+      background: var(--mint-tint);
+    }
+    .calc-results {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .kpi-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.55rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .kpi-delta {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--tertiary);
+    }
+    .chart-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 210px;
+    }
+    .tariff-rec-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      border: 1px solid var(--mint-border);
+    }
+
+    /* 4. Curriculum modules & KIM map */
+    .kim-explorer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .kim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: var(--space-xs);
+    }
+    .kim-cell {
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .kim-cell:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .kim-cell.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .kim-cell.mod-2 { border-bottom: 2px solid var(--data-3); }
+    .kim-cell.mod-3 { border-bottom: 2px solid var(--tertiary); }
+    .kim-detail-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .module-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .module-card.is-highlighted {
+      border-color: var(--primary);
+    }
+    .module-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .module-outcome {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--tertiary);
+    }
+
+    /* 5. Cases */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .case-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .case-score-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .score-jump {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+    .case-quote {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: 0.85rem;
+    }
+
+    /* 6. Mentor section */
+    .mentor-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .mentor-emblem-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .mentor-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      width: 100%;
+    }
+    .mentor-stat-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .mentor-stat-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .mentor-principles {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .principle-row {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .principle-num {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--mint-tint);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--rounded);
+      padding: 0.2rem 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* 7. Tariffs */
+    .tariffs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .tariff-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: relative;
+    }
+    .tariff-card.is-featured {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 10%, var(--panel-top)) 0%, var(--panel-bottom) 100%);
+    }
+    .tariff-price {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .tariff-price-sub {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .tariff-features {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .tariff-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .tariff-check {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .tariff-cta {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* 8. Lead magnet & Booking */
+    .conversion-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .tg-widget {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .tg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .tg-chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 220px;
+    }
+    .tg-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      max-width: 92%;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .tg-msg.is-bot {
+      background: var(--surface-container-high);
+      border: var(--hairline);
+      align-self: flex-start;
+    }
+    .tg-msg.is-user {
+      background: var(--primary-container);
+      border: 1px solid var(--mint-border);
+      color: var(--on-primary-container);
+      align-self: flex-end;
+    }
+    .tg-handle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+    }
+
+    /* Booking form */
+    .role-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .role-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .role-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field-group.is-full {
+      grid-column: 1 / -1;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: 2.25rem;
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--mint-tint);
+    }
+    .field-error {
+      color: var(--error);
+      font-size: 0.8rem;
+      min-height: 1.1em;
+    }
+    .booking-success-box {
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .hero-section,
+      .grader-shell,
+      .calc-grid,
+      .mentor-grid,
+      .conversion-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .kpi-trio,
+      .form-grid,
+      .hero-mini-metrics,
+      .mentor-stats {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-nav {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .nav-link {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.82rem;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand-lockup" aria-label="Методика Сергея Шевцова и Автогрейдер">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="9" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <path d="M13 14L8.5 20L13 26" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27 14L31.5 20L27 26" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 20.5L19.5 23L24 17" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Сергей Шевцов × Автогрейдер</span>
+            <span class="brand-sub">ЕГЭ по информатике • КИМ 1–27</span>
+          </span>
+        </a>
+        <nav class="header-nav" aria-label="Навигация по разделам">
+          <a href="#autograder" class="nav-link">Автогрейдер</a>
+          <a href="#calculator" class="nav-link">Калькулятор</a>
+          <a href="#program" class="nav-link">Программа</a>
+          <a href="#cases" class="nav-link">Кейсы</a>
+          <a href="#tariffs" class="nav-link">Тарифы</a>
+          <a href="#booking" class="nav-link">Запись</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="page-grid">
+      <!-- 1. HERO -->
+      <section class="hero-section" aria-labelledby="hero-heading">
+        <div class="hero-main">
+          <div class="hero-badge">
+            <i data-lucide="cpu" width="16" height="16" aria-hidden="true"></i>
+            <span>Авторская методика Сергея Шевцова (20 лет опыта, 60 000+ учеников) × Автогрейдер</span>
+          </div>
+          <h1 id="hero-heading" class="hero-title">
+            Подготовка к ЕГЭ по информатике на <span class="hero-accent">80+</span> с мгновенной автопроверкой кода
+          </h1>
+          <p class="hero-desc">
+            2 занятия в неделю, системный разбор всех 27 задач КИМ, полные пробники каждые 3 недели и учебный автогрейдер Python, который проверяет домашнее задание за 0 секунд — без зубрёжки хрупких шаблонов.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary" onclick="focusBooking('diag')">
+              <i data-lucide="calendar-check" width="18" height="18" aria-hidden="true"></i>
+              <span>Записаться на бесплатную диагностику (0 ₽)</span>
+            </a>
+            <a href="#telegram-magnet" class="btn btn-secondary" onclick="highlightLeadMagnet()">
+              <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
+              <span>Забрать 50 задач ЕГЭ в Telegram</span>
+            </a>
+          </div>
+          <div class="trust-strip" role="note" aria-label="Ключевые показатели методики">
+            <span>27/27 задач КИМ</span>
+            <span class="trust-sep" aria-hidden="true">|</span>
+            <span>0 мин ожидания проверки ДЗ</span>
+            <span class="trust-sep" aria-hidden="true">|</span>
+            <span>60 000+ учеников</span>
+          </div>
+        </div>
+
+        <aside class="panel-highlight hero-proof-card" aria-label="Сравнение формата проверки">
+          <div class="compare-top">
+            <span class="data-label">СКОРОСТЬ ОБРАТНОЙ СВЯЗИ</span>
+            <span class="status-chip">pytest-движок</span>
+          </div>
+          <div class="compare-row">
+            <div class="compare-box">
+              <div class="compare-top">
+                <span class="compare-title">Обычный репетитор</span>
+                <span class="status-chip is-error">5–7 дней ожидания</span>
+              </div>
+              <p class="data-label" style="margin:0;">Ученик сдал код, забыл логику решения к следующему уроку и закрепил ошибку.</p>
+            </div>
+            <div class="compare-box is-win">
+              <div class="compare-top">
+                <span class="compare-title">Методика Шевцова × Автогрейдер</span>
+                <span class="status-chip">0.04 сек</span>
+              </div>
+              <p class="data-label" style="margin:0; color: var(--on-surface-variant);">Мгновенный вердикт «прошло 6 из 6» по граничным тестам КИМ + разбор живой ошибки.</p>
+            </div>
+          </div>
+          <div class="hero-mini-metrics">
+            <div class="mini-metric">
+              <div class="data-label">ПРОБНИКИ КИМ</div>
+              <div class="mini-metric-val">1 раз / 3 нед.</div>
+            </div>
+            <div class="mini-metric">
+              <div class="data-label">ФОРМАТ</div>
+              <div class="mini-metric-val">2 урока / нед.</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 2. AUTOGRADER SIMULATOR -->
+      <section id="autograder" class="reveal" aria-labelledby="grader-heading">
+        <div class="section-head">
+          <span class="data-label">УНИКАЛЬНАЯ ТЕХНОЛОГИЯ ОБУЧЕНИЯ</span>
+          <h2 id="grader-heading" class="section-title">
+            Проверка кода за 0 секунд: учитесь на ошибках сразу, а не через неделю
+          </h2>
+          <p class="section-lede">
+            Переключите режим симулятора на примере реальной задачи КИМ №17 (обработка последовательности целых чисел). Автогрейдер прогоняет 6 скрытых тестов: положительные, отрицательные числа, граничные пары и большой файл 17.txt.
+          </p>
+        </div>
+
+        <div class="panel grader-shell">
+          <div>
+            <div class="grader-toolbar">
+              <div class="mode-pills" role="tablist" aria-label="Режимы проверки кода">
+                <button type="button" id="mode-btn-bug" class="mode-btn is-active" onclick="selectGraderMode('bug')">
+                  <i data-lucide="alert-triangle" width="15" height="15" aria-hidden="true"></i>
+                  <span>Частая ошибка</span>
+                </button>
+                <button type="button" id="mode-btn-tle" class="mode-btn" onclick="selectGraderMode('tle')">
+                  <i data-lucide="clock" width="15" height="15" aria-hidden="true"></i>
+                  <span>Лимит времени</span>
+                </button>
+                <button type="button" id="mode-btn-ok" class="mode-btn" onclick="selectGraderMode('ok')">
+                  <i data-lucide="check-circle-2" width="15" height="15" aria-hidden="true"></i>
+                  <span>Верное решение</span>
+                </button>
+              </div>
+              <button type="button" id="run-tests-btn" class="btn btn-primary" onclick="runGraderSimulation()">
+                <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+                <span>Запустить тесты</span>
+              </button>
+            </div>
+            <div id="code-display" class="code-well" aria-live="polite"></div>
+          </div>
+
+          <div class="console-card">
+            <div>
+              <div class="console-header" style="margin-bottom: var(--space-sm);">
+                <span class="data-label">КОНСОЛЬ PYTEST • ЗАДАЧА №17</span>
+                <span id="grader-summary-chip" class="status-chip is-error">Прошло 4 из 6</span>
+              </div>
+              <div id="test-console-list" class="test-list"></div>
+            </div>
+            <div id="mentor-hint-box" class="mentor-feedback is-error">
+              <div id="mentor-hint-title" class="mentor-feedback-title"></div>
+              <div id="mentor-hint-body"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TRAJECTORY CALCULATOR -->
+      <section id="calculator" class="reveal" aria-labelledby="calc-heading">
+        <div class="section-head">
+          <span class="data-label">ПЕРСОНАЛЬНЫЙ МАРШРУТ К ЦЕЛИ</span>
+          <h2 id="calc-heading" class="section-title">
+            Калькулятор траектории подготовки к ЕГЭ
+          </h2>
+          <p class="section-lede">
+            Задайте ваш текущий уровень по пробнику и целевой балл. Система рассчитает объём занятий при темпе 2 урока в неделю, график контрольных пробников и оптимальный пакет с максимальной экономией.
+          </p>
+        </div>
+
+        <div class="panel calc-grid">
+          <div class="calc-controls">
+            <div class="slider-block">
+              <div class="slider-head">
+                <label for="slider-current" class="field-label">Текущий балл (или стартовый уровень)</label>
+                <span id="readout-current" class="slider-readout">45 б.</span>
+              </div>
+              <input type="range" id="slider-current" min="20" max="85" step="1" value="45" oninput="onCurrentScoreChange(this.value)">
+              <div class="preset-row" aria-label="Быстрый выбор стартового балла">
+                <button type="button" class="preset-chip" onclick="applyScorePreset(30, 80)">С нуля: 30 → 80</button>
+                <button type="button" class="preset-chip" onclick="applyScorePreset(45, 85)">База: 45 → 85</button>
+                <button type="button" class="preset-chip" onclick="applyScorePreset(65, 93)">Уверенный: 65 → 93</button>
+              </div>
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <label for="slider-target" class="field-label">Целевой балл на экзамене</label>
+                <span id="readout-target" class="slider-readout">85 б.</span>
+              </div>
+              <input type="range" id="slider-target" min="60" max="100" step="1" value="85" oninput="onTargetScoreChange(this.value)">
+              <div class="preset-row" aria-label="Быстрый выбор цели">
+                <button type="button" class="preset-chip" onclick="onTargetScoreChange(80, true)">80+ (уверенно)</button>
+                <button type="button" class="preset-chip" onclick="onTargetScoreChange(90, true)">90+ (топ-вуз)</button>
+                <button type="button" class="preset-chip" onclick="onTargetScoreChange(98, true)">98–100 (максимум)</button>
+              </div>
+            </div>
+
+            <div class="well">
+              <div class="data-label" style="margin-bottom: var(--space-xs);">ФОКУС ПРОГРАММЫ ПОД ВАШ ЗАПРОС</div>
+              <div id="calc-focus-text" style="font-size: 0.9375rem; color: var(--on-surface);"></div>
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="kpi-trio">
+              <div class="kpi-tile">
+                <span class="data-label">НУЖНО УРОКОВ</span>
+                <span id="kpi-lessons" class="kpi-val">32</span>
+                <span id="kpi-duration" class="kpi-delta">~4 мес. (2 в нед.)</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="data-label">ПОЛНЫХ ПРОБНИКОВ</span>
+                <span id="kpi-mocks" class="kpi-val">5</span>
+                <span class="kpi-delta">каждые 3 недели</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="data-label">ПРИРОСТ</span>
+                <span id="kpi-delta-pts" class="kpi-val">+40 б.</span>
+                <span id="kpi-target-tier" class="kpi-delta">Уровень 80+</span>
+              </div>
+            </div>
+
+            <div class="chart-well">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+                <span class="data-label">ПРОГНОЗ РОСТА БАЛЛА ПО ПРОБНИКАМ</span>
+                <span id="chart-checkpoint-note" class="data-label" style="color: var(--primary);"></span>
+              </div>
+              <svg id="trajectory-svg" viewBox="0 0 540 165" width="100%" height="165" role="img" aria-label="График прогноза роста балла ЕГЭ"></svg>
+            </div>
+
+            <div class="tariff-rec-banner">
+              <div>
+                <div class="data-label" style="color: var(--on-primary-container);">РЕКОМЕНДУЕМЫЙ СТАРТ</div>
+                <div id="calc-rec-title" style="font-family: var(--font-headline); font-weight: 700; font-size: 1.05rem;">
+                  Пакет «16 уроков» — 1 800 ₽/урок (экономия 8 000 ₽)
+                </div>
+              </div>
+              <a href="#booking" class="btn btn-primary" onclick="selectRecommendedTariff()">
+                <span>Закрепить план на диагностике</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROGRAM MODULES (1-3, KIM 1-27) -->
+      <section id="program" class="reveal" aria-labelledby="program-heading">
+        <div class="section-head">
+          <span class="data-label">СТРУКТУРА КУРСА • КИМ №1–27</span>
+          <h2 id="program-heading" class="section-title">
+            Программа подготовки по модулям: от базы до олимпиадного Python
+          </h2>
+          <p class="section-lede">
+            Нажмите на любой номер задачи от 01 до 27 ниже, чтобы увидеть тему, инструмент решения и модуль программы, в котором мы отрабатываем её в Автогрейдере.
+          </p>
+        </div>
+
+        <div class="panel kim-explorer">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="data-label">ИНТЕРАКТИВНАЯ КАРТА ЗАДАЧ КИМ (1–27)</span>
+            <span class="data-label">Нажмите на номер задачи для детализации</span>
+          </div>
+          <div id="kim-grid" class="kim-grid" role="group" aria-label="Номера задач КИМ от 1 до 27"></div>
+          <div id="kim-detail-bar" class="kim-detail-bar" aria-live="polite"></div>
+        </div>
+
+        <div class="modules-grid">
+          <article id="module-card-1" class="panel module-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+                <span class="status-chip">Модуль 1</span>
+                <span class="data-label">Задачи 1–15, 22, 23</span>
+              </div>
+              <h3 style="font-size: 1.25rem; margin-bottom: var(--space-sm);">
+                Фундамент, логика и алгоритмизация
+              </h3>
+              <ul class="module-list">
+                <li>Графы, таблицы истинности и алгебра логики (руками + код Python).</li>
+                <li>Кодирование информации, IP-адресация (№13) и системы счисления (№14).</li>
+                <li>Рекурсия (№16), динамика траекторий (№23) и табличные процессы (№3, №9, №18, №22).</li>
+                <li>Поиск и устранение «глупых» потерь на первых 15 задачах.</li>
+              </ul>
+            </div>
+            <div class="module-outcome">Итог модуля: уверенный фундамент 65–72 балла</div>
+          </article>
+
+          <article id="module-card-2" class="panel module-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+                <span class="status-chip is-amber">Модуль 2</span>
+                <span class="data-label">Задачи 16–21, 24, 25</span>
+              </div>
+              <h3 style="font-size: 1.25rem; margin-bottom: var(--space-sm);">
+                Теория игр, последовательности и строки
+              </h3>
+              <ul class="module-list">
+                <li>Универсальный метод для теории игр (№19–21) без зависимости от шаблонов.</li>
+                <li>Обработка числовых потоков (№17) с учётом отрицательных чисел и границ.</li>
+                <li>Двухуказательный метод и парсинг длинных строк (№24).</li>
+                <li>Маски чисел и быстрый поиск делителей за O(√N) (№25).</li>
+              </ul>
+            </div>
+            <div class="module-outcome">Итог модуля: стабильный уровень 80–88 баллов</div>
+          </article>
+
+          <article id="module-card-3" class="panel module-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+                <span class="status-chip">Модуль 3</span>
+                <span class="data-label">Задачи 26, 27</span>
+              </div>
+              <h3 style="font-size: 1.25rem; margin-bottom: var(--space-sm);">
+                Оптимальные алгоритмы и сложный Python
+              </h3>
+              <ul class="module-list">
+                <li>Жадные алгоритмы, события на таймлайне и структуры очередей (№26, 2 первичных балла).</li>
+                <li>Линейные O(N) алгоритмы, префиксные суммы и кластерный анализ (№27A и №27B).</li>
+                <li>Стресс-тестирование: пишем переборный генератор и сверяем его с быстрым кодом.</li>
+                <li>Тайм-менеджмент экзамена и проверка граничных условий.</li>
+              </ul>
+            </div>
+            <div class="module-outcome">Итог модуля: выход на 90–100 баллов</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. CASES -->
+      <section id="cases" class="reveal" aria-labelledby="cases-heading">
+        <div class="section-head">
+          <span class="data-label">ПОДТВЕРЖДЁННАЯ ДИНАМИКА</span>
+          <h2 id="cases-heading" class="section-title">
+            Реальные кейсы учеников: цифры, отзывы и поступление
+          </h2>
+          <p class="section-lede">
+            Фиксируем стартовый балл на первой диагностике и отслеживаем прогресс каждые 3 недели на полных пробниках КИМ.
+          </p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="panel case-card">
+            <div class="case-score-row">
+              <div>
+                <div style="font-weight:700; font-size:1.05rem;">Аня, 11 класс</div>
+                <div class="data-label">За 5 месяцев подготовки</div>
+              </div>
+              <div class="score-jump">54 → 88</div>
+            </div>
+            <p class="case-quote">
+              «Думала, что программирование во второй части не осилю. Но Автогрейдер показывал ошибку буквально через секунду после отправки кода — к маю спокойно решала №24, №25 и №27А без страха.»
+            </p>
+            <div class="case-meta">
+              <span class="status-chip">+34 балла</span>
+              <span class="data-label" style="color:var(--on-surface);">Вуз: ИТМО (бюджет)</span>
+            </div>
+          </article>
+
+          <article class="panel case-card">
+            <div class="case-score-row">
+              <div>
+                <div style="font-weight:700; font-size:1.05rem;">Артём, 11 класс</div>
+                <div class="data-label">За 7 месяцев подготовки</div>
+              </div>
+              <div class="score-jump">38 → 82</div>
+            </div>
+            <p class="case-quote">
+              «Стартовал почти с нуля и путался даже в простых циклах. Очень помогли регулярные пробники каждые 3 недели и разбор именно моих типовых ошибок вместо сухой теории.»
+            </p>
+            <div class="case-meta">
+              <span class="status-chip">+44 балла</span>
+              <span class="data-label" style="color:var(--on-surface);">Вуз: МГТУ им. Баумана</span>
+            </div>
+          </article>
+
+          <article class="panel case-card">
+            <div class="case-score-row">
+              <div>
+                <div style="font-weight:700; font-size:1.05rem;">Дмитрий, 11 класс</div>
+                <div class="data-label">За 4 месяца подготовки</div>
+              </div>
+              <div class="score-jump">67 → 93</div>
+            </div>
+            <p class="case-quote">
+              «Нужен был высокий балл под конкурс. Сразу сфокусировались на оптимизации №26 и №27B — научился проверять быстрые решения стресс-тестами и забрал максимум на реальном ЕГЭ.»
+            </p>
+            <div class="case-meta">
+              <span class="status-chip">+26 баллов</span>
+              <span class="data-label" style="color:var(--on-surface);">Вуз: НИУ ВШЭ (бюджет)</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. ABOUT MENTOR -->
+      <section id="mentor" class="reveal" aria-labelledby="mentor-heading">
+        <div class="panel mentor-grid">
+          <div class="well mentor-emblem-card">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="3" width="82" height="82" rx="18" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <path d="M22 30H66M22 58H66" stroke="var(--outline)" stroke-width="1"/>
+              <text x="44" y="52" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="26">СШ</text>
+            </svg>
+            <div>
+              <h3 style="font-size:1.25rem;">Сергей Шевцов</h3>
+              <p class="data-label" style="margin: var(--space-xs) 0 0;">Автор методики • Инженер и преподаватель</p>
+            </div>
+            <div class="mentor-stats">
+              <div class="mentor-stat-box">
+                <div class="mentor-stat-num">20 лет</div>
+                <div class="data-label">опыта в обучении</div>
+              </div>
+              <div class="mentor-stat-box">
+                <div class="mentor-stat-num">60 000+</div>
+                <div class="data-label">учеников обучено</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="data-label">О ПРЕПОДАВАТЕЛЕ</span>
+            <h2 id="mentor-heading" class="section-title" style="margin-top: var(--space-xs);">
+              Экспертный подход без зубрёжки и шаблонов
+            </h2>
+            <p class="section-lede">
+              Когда составители ФИПИ меняют формулировку задачи на реальном экзамене, заученные шаблоны перестают работать. Моя задача — заложить ясное понимание алгоритмов и логики языка Python, чтобы ученик сам конструировал решение под любое условие.
+            </p>
+            <div class="mentor-principles">
+              <div class="principle-row">
+                <span class="principle-num">01</span>
+                <div>
+                  <strong>Инженерная культура кода.</strong> Ученики сдают решения в реальный автогрейдер на базе pytest, учатся читать traceback и ловить граничные случаи самостоятельно.
+                </div>
+              </div>
+              <div class="principle-row">
+                <span class="principle-num">02</span>
+                <div>
+                  <strong>Прозрачность для родителей и ученика.</strong> Фиксируем точку старта на диагностике, каждые 3 недели пишем полный пробник и контролируем динамику баллов без иллюзий.
+                </div>
+              </div>
+              <div class="principle-row">
+                <span class="principle-num">03</span>
+                <div>
+                  <strong>Прямой разбор сложных ошибок.</strong> Автогрейдер забирает рутину проверки тестов, поэтому на живых уроках 100% времени уходит на понимание, оптимизацию и сложные задачи №19–27.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. TARIFFS -->
+      <section id="tariffs" class="reveal" aria-labelledby="tariffs-heading">
+        <div class="section-head">
+          <span class="data-label">СТОИМОСТЬ И ПАКЕТЫ</span>
+          <h2 id="tariffs-heading" class="section-title">
+            Прозрачные пакеты вместо бесконечной почасовки
+          </h2>
+          <p class="section-lede">
+            Пакетная система закрепляет регулярный график 2 раза в неделю и снижает стоимость каждого занятия до 1 800 ₽ — экономия до 8 000 ₽ на курсе из 16 уроков.
+          </p>
+        </div>
+
+        <div class="tariffs-grid">
+          <article class="panel tariff-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="data-label">РАЗОВОЕ ЗАНЯТИЕ</span>
+              <span class="status-chip is-amber">Без скидки</span>
+            </div>
+            <h3 style="font-size:1.25rem;">1 урок / аудит темы</h3>
+            <div>
+              <div class="tariff-price">2 300 ₽</div>
+              <div class="tariff-price-sub">2 300 ₽ за урок • без предоплаты пакета</div>
+            </div>
+            <ul class="tariff-features">
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>Точечный разбор 1–2 сложных задач КИМ</span></li>
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>Проверка кода на уроке</span></li>
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>Без закрепления постоянного слота в расписании</span></li>
+            </ul>
+            <button type="button" class="btn btn-secondary tariff-cta" onclick="chooseTariff('single')">
+              <span>Выбрать разовый урок</span>
+            </button>
+          </article>
+
+          <article class="panel tariff-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="data-label">ПАКЕТ НА 1 МЕСЯЦ</span>
+              <span class="status-chip">Экономия 2 400 ₽</span>
+            </div>
+            <h3 style="font-size:1.25rem;">8 уроков • Интенсив</h3>
+            <div>
+              <div class="tariff-price">2 000 ₽<span style="font-size:1rem; font-weight:500; color:var(--on-surface-variant);"> / урок</span></div>
+              <div class="tariff-price-sub">16 000 ₽ за пакет (вместо 18 400 ₽)</div>
+            </div>
+            <ul class="tariff-features">
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>2 занятия в неделю по расписанию</span></li>
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>Доступ к Автогрейдеру домашних заданий 24/7</span></li>
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>1 полный контрольный пробник + обратная связь</span></li>
+            </ul>
+            <button type="button" class="btn btn-secondary tariff-cta" onclick="chooseTariff('pack8')">
+              <span>Выбрать пакет 8 уроков</span>
+            </button>
+          </article>
+
+          <article class="panel tariff-card is-featured">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="data-label" style="color:var(--primary);">МАКСИМАЛЬНАЯ ВЫГОДА</span>
+              <span class="status-chip">Экономия 8 000 ₽</span>
+            </div>
+            <h3 style="font-size:1.25rem;">16 уроков • Полный модуль</h3>
+            <div>
+              <div class="tariff-price" style="color:var(--primary);">1 800 ₽<span style="font-size:1rem; font-weight:500; color:var(--on-surface-variant);"> / урок</span></div>
+              <div class="tariff-price-sub">28 800 ₽ за пакет (вместо 36 800 ₽ при разовой оплате)</div>
+            </div>
+            <ul class="tariff-features">
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>Закреплённый персональный слот на 2 месяца</span></li>
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>Полный Автогрейдер по всем задачам 1–27 КИМ</span></li>
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>Пробники каждые 3 недели + отчёт прогресса для родителей</span></li>
+              <li><i data-lucide="check" width="16" height="16" class="tariff-check" aria-hidden="true"></i><span>Поддержка по вопросам ДЗ в Telegram между уроками</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary tariff-cta" onclick="chooseTariff('pack16')">
+              <span>Выбрать пакет 16 уроков (−8 000 ₽)</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. LEAD MAGNET + DIAGNOSTIC BOOKING -->
+      <section id="booking" class="reveal" aria-labelledby="booking-heading">
+        <div class="section-head">
+          <span class="data-label">ПЕРВЫЙ ШАГ • 0 ₽</span>
+          <h2 id="booking-heading" class="section-title">
+            Заберите материалы в Telegram или запишитесь на бесплатную диагностику
+          </h2>
+          <p class="section-lede">
+            На 30-минутной диагностике проверим текущий уровень по кодификатору, покажем Автогрейдер в деле и составим пошаговый план выхода на 80+.
+          </p>
+        </div>
+
+        <div class="conversion-grid">
+          <!-- Telegram bot lead magnet widget -->
+          <div id="telegram-magnet" class="panel tg-widget">
+            <div class="tg-header">
+              <div style="display:flex; align-items:center; gap:var(--space-sm);">
+                <i data-lucide="bot" width="20" height="20" style="color:var(--primary);" aria-hidden="true"></i>
+                <div>
+                  <div style="font-family:var(--font-headline); font-weight:700;">Бот-приёмная Сергея Шевцова</div>
+                  <div class="data-label">@shevtsov_ege_bot • мгновенная выдача</div>
+                </div>
+              </div>
+              <span class="status-chip">PDF + шпаргалка</span>
+            </div>
+
+            <div id="tg-chat-log" class="tg-chat-log" aria-live="polite">
+              <div class="tg-msg is-bot">
+                Привет! Я бот-приёмная курса Сергея Шевцова. Нажмите кнопку ниже, чтобы забрать сборник <strong>«50 задач ЕГЭ с разборами»</strong> и шпаргалку по Python для задач №17, №24–27.
+              </div>
+            </div>
+
+            <button type="button" id="tg-claim-btn" class="btn btn-ghost" onclick="claimTelegramMagnet()">
+              <i data-lucide="file-down" width="18" height="18" aria-hidden="true"></i>
+              <span>Получить «50 задач ЕГЭ с разборами»</span>
+            </button>
+
+            <div class="tg-handle-bar">
+              <span>Telegram: <strong>@shevtsov_ege_bot</strong></span>
+              <button type="button" id="copy-tg-btn" class="preset-chip" onclick="copyTelegramHandle()">
+                Скопировать @username
+              </button>
+            </div>
+          </div>
+
+          <!-- Diagnostic booking form -->
+          <div class="panel-highlight">
+            <div style="margin-bottom: var(--space-md);">
+              <div class="data-label" style="margin-bottom: var(--space-xs);">КТО ЗАПОЛНЯЕТ АНКЕТУ?</div>
+              <div class="role-toggle" role="group" aria-label="Выбор роли">
+                <button type="button" id="role-btn-parent" class="role-btn is-active" onclick="setBookingRole('parent')">
+                  <i data-lucide="users" width="16" height="16" aria-hidden="true"></i>
+                  <span>Родитель</span>
+                </button>
+                <button type="button" id="role-btn-student" class="role-btn" onclick="setBookingRole('student')">
+                  <i data-lucide="terminal" width="16" height="16" aria-hidden="true"></i>
+                  <span>Ученик</span>
+                </button>
+              </div>
+            </div>
+
+            <form id="booking-form" onsubmit="submitBookingForm(event)" novalidate>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="input-name" id="label-name" class="field-label">Имя родителя (и имя ученика)</label>
+                  <input type="text" id="input-name" class="field-input" placeholder="Например: Елена, сын Максим">
+                  <span id="err-name" class="field-error"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-grade" class="field-label">Класс обучения</label>
+                  <select id="input-grade" class="field-select">
+                    <option value="11 класс">11 класс (ЕГЭ в этом году)</option>
+                    <option value="10 класс">10 класс (ранний старт)</option>
+                    <option value="9 класс">9 класс (база под ОГЭ/ЕГЭ)</option>
+                    <option value="Выпускник">Выпускник прошлых лет</option>
+                  </select>
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-level" id="label-level" class="field-label">Текущий уровень подготовки</label>
+                  <select id="input-level" class="field-select">
+                    <option value="С нуля (0–40 баллов)">С нуля (0–40 баллов)</option>
+                    <option value="Базовый (41–60 баллов)" selected>Базовый (41–60 баллов)</option>
+                    <option value="Продвинутый (61–80 баллов)">Продвинутый (61–80 баллов)</option>
+                    <option value="Цель 90+ (81+ баллов)">Цель 90+ (81+ баллов)</option>
+                  </select>
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-tariff" class="field-label">Интересующий формат / пакет</label>
+                  <select id="input-tariff" class="field-select">
+                    <option value="pack16">Диагностика (0 ₽) + Пакет 16 уроков (1 800 ₽/урок)</option>
+                    <option value="pack8">Диагностика (0 ₽) + Пакет 8 уроков (2 000 ₽/урок)</option>
+                    <option value="single">Разовое занятие / аудит (2 300 ₽)</option>
+                  </select>
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-time" class="field-label">Удобное время для созвона</label>
+                  <select id="input-time" class="field-select">
+                    <option value="Будни 16:00–20:00 МСК">Будни 16:00–20:00 МСК</option>
+                    <option value="Выходные 10:00–16:00 МСК">Выходные 10:00–16:00 МСК</option>
+                    <option value="Утро / день (по согласованию)">Утро / день (по согласованию)</option>
+                  </select>
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-contact" id="label-contact" class="field-label">Telegram или телефон для связи</label>
+                  <input type="text" id="input-contact" class="field-input" placeholder="@username или +7 (9__) ___-__-__">
+                  <span id="err-contact" class="field-error"></span>
+                </div>
+
+                <div class="field-group is-full" style="margin-top: var(--space-xs);">
+                  <button type="submit" class="btn btn-primary" style="width:100%;">
+                    <i data-lucide="calendar-check" width="18" height="18" aria-hidden="true"></i>
+                    <span>Записаться на бесплатную диагностику (0 ₽)</span>
+                  </button>
+                  <p id="role-helper-note" class="data-label" style="margin: var(--space-xs) 0 0; text-transform:none;">
+                    Для родителей: после диагностики направим письменный разбор уровня ребёнка и прогноз баллов. Автоматические напоминания придут за 24 ч и за 1 ч до созвона.
+                  </p>
+                </div>
+              </div>
+            </form>
+
+            <div id="booking-success" class="booking-success-box" style="display:none;" aria-live="polite">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                <span class="status-chip">Заявка сохранена</span>
+                <span class="data-label" id="saved-role-badge"></span>
+              </div>
+              <h3 style="font-size:1.2rem;">Вы записаны на бесплатную диагностику (0 ₽)</h3>
+              <p id="saved-summary-text" style="margin:0; font-size:0.95rem;"></p>
+              <p class="data-label" style="margin:0; color:var(--on-primary-container);">
+                Напоминание о встрече придёт за 24 часа и за 1 час до начала. Ссылка на разбор и вход в Автогрейдер формируются в @shevtsov_ege_bot.
+              </p>
+              <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; margin-top:var(--space-xs);">
+                <button type="button" class="btn btn-secondary" onclick="resetBookingForm()">Изменить данные анкеты</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Сергей Шевцов × Автогрейдер</strong> — подготовка к ЕГЭ по информатике (КИМ 1–27)
+      </div>
+      <div class="data-label">
+        20 лет опыта • 60 000+ учеников • Telegram: @shevtsov_ege_bot
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const GRADER_MODES = {
+      bug: {
+        chipText: `Прошло 4 из 6 • WA (ошибка условия)`,
+        chipClass: `status-chip is-error`,
+        hintClass: `mentor-feedback is-error`,
+        hintTitle: `Поймана частая ошибка ЕГЭ на тесте №5 и №6 (отрицательные числа)`,
+        hintBody: `В Python оператор % возвращает остаток со знаком делителя: (-17) % 10 равно 3, а не 7! Из-за этого отрицательные числа, оканчивающиеся на 7, ошибочно проходят фильтр == 3. Замените x % 10 == 3 на abs(x) % 10 == 3.`,
+        lines: [
+          { n: 1, text: `data = [int(x) for x in open('17.txt')]`, type: `` },
+          { n: 2, text: `max_el = max(x for x in data if abs(x) % 10 == 3)`, type: `` },
+          { n: 3, text: `ans = []`, type: `` },
+          { n: 4, text: `for i in range(len(data) - 1):`, type: `` },
+          { n: 5, text: `    a, b = data[i], data[i + 1]`, type: `` },
+          { n: 6, text: `    cond_a = (a % 10 == 3)  # ОШИБКА при a < 0!`, type: `is-bug` },
+          { n: 7, text: `    cond_b = (b % 10 == 3)  # (-17) % 10 == 3`, type: `is-bug` },
+          { n: 8, text: `    if (cond_a != cond_b) and (a**2 + b**2 >= max_el**2):`, type: `` },
+          { n: 9, text: `        ans.append(a**2 + b**2)`, type: `` },
+          { n: 10, text: `print(len(ans), max(ans))`, type: `` }
+        ],
+        tests: [
+          { name: `test_01_basic_positive`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_02_boundary_equal_sq`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_03_zero_handling`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_04_both_ending_3`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_05_negative_ending_7`, status: `FAIL`, time: `0.02s`, cls: `is-fail` },
+          { name: `test_06_full_17_txt`, status: `FAIL`, time: `0.03s`, cls: `is-fail` }
+        ]
+      },
+      tle: {
+        chipText: `Прошло 3 из 6 • TLE (лимит 2.00s)`,
+        chipClass: `status-chip is-amber`,
+        hintClass: `mentor-feedback is-warn`,
+        hintTitle: `Превышен лимит времени O(N²): пересчёт max() внутри цикла`,
+        hintBody: `На учебном мини-файле код успевает, но на реальном массиве (100 000+ элементов, как в задачах №17/№27) вложенный поиск max(data) внутри цикла делает ~10 млрд операций. Вынесите расчёт максимума перед циклом, чтобы снизить сложность до O(N).`,
+        lines: [
+          { n: 1, text: `data = [int(x) for x in open('17_big.txt')]`, type: `` },
+          { n: 2, text: `ans = []`, type: `` },
+          { n: 3, text: `for i in range(len(data) - 1):`, type: `` },
+          { n: 4, text: `    # O(N) внутри цикла -> общая сложность O(N^2)!`, type: `is-warn` },
+          { n: 5, text: `    cur_max = max(x for x in data if abs(x) % 10 == 3)`, type: `is-warn` },
+          { n: 6, text: `    a, b = data[i], data[i + 1]`, type: `` },
+          { n: 7, text: `    c1 = abs(a) % 10 == 3`, type: `` },
+          { n: 8, text: `    c2 = abs(b) % 10 == 3`, type: `` },
+          { n: 9, text: `    if (c1 != c2) and (a**2 + b**2 >= cur_max**2):`, type: `` },
+          { n: 10, text: `        ans.append(a**2 + b**2)`, type: `` }
+        ],
+        tests: [
+          { name: `test_01_small_10_items`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_02_negative_values`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_03_medium_500_items`, status: `PASS`, time: `0.19s`, cls: `is-pass` },
+          { name: `test_04_stress_10k_items`, status: `TLE`, time: `>2.00s`, cls: `is-tle` },
+          { name: `test_05_stress_50k_items`, status: `TLE`, time: `>2.00s`, cls: `is-tle` },
+          { name: `test_06_full_17_txt`, status: `TLE`, time: `>2.00s`, cls: `is-tle` }
+        ]
+      },
+      ok: {
+        chipText: `Прошло 6 из 6 • OK (0.04s)`,
+        chipClass: `status-chip`,
+        hintClass: `mentor-feedback`,
+        hintTitle: `Отлично! Решение оптимально по времени O(N) и чисто по границам`,
+        hintBody: `Использован abs(x) % 10 для корректной работы с отрицательными числами, а максимум вычислен за один проход до цикла. Задача №17 зачтена полностью — можно переходить к следующей задаче модуля.`,
+        lines: [
+          { n: 1, text: `data = [int(x) for x in open('17.txt')]`, type: `` },
+          { n: 2, text: `max_el = max(x for x in data if abs(x) % 10 == 3)`, type: `is-good` },
+          { n: 3, text: `ans = []`, type: `` },
+          { n: 4, text: `for a, b in zip(data, data[1:]):`, type: `is-good` },
+          { n: 5, text: `    c1 = abs(a) % 10 == 3`, type: `is-good` },
+          { n: 6, text: `    c2 = abs(b) % 10 == 3`, type: `` },
+          { n: 7, text: `    sq_sum = a * a + b * b`, type: `` },
+          { n: 8, text: `    if (c1 ^ c2) and sq_sum >= max_el * max_el:`, type: `` },
+          { n: 9, text: `        ans.append(sq_sum)`, type: `` },
+          { n: 10, text: `print(len(ans), max(ans))`, type: `` }
+        ],
+        tests: [
+          { name: `test_01_basic_positive`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_02_boundary_equal_sq`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_03_zero_handling`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_04_both_ending_3`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_05_negative_ending_7`, status: `PASS`, time: `0.01s`, cls: `is-pass` },
+          { name: `test_06_full_17_txt`, status: `PASS`, time: `0.04s`, cls: `is-pass` }
+        ]
+      }
+    };
+
+    const KIM_TASKS = [
+      { id: 1, mod: 1, name: `Анализ информационных моделей (графы и таблицы)`, tool: `Аналитика`, pts: `1 балл` },
+      { id: 2, mod: 1, name: `Таблицы истинности логических выражений`, tool: `Python + логика`, pts: `1 балл` },
+      { id: 3, mod: 1, name: `Поиск информации в реляционных базах данных`, tool: `Excel / Calc`, pts: `1 балл` },
+      { id: 4, mod: 1, name: `Кодирование и декодирование информации (условие Фано)`, tool: `Аналитика`, pts: `1 балл` },
+      { id: 5, mod: 1, name: `Анализ и построение алгоритмов для исполнителей`, tool: `Python`, pts: `1 балл` },
+      { id: 6, mod: 1, name: `Циклические алгоритмы для Черепахи`, tool: `Python turtle / аналитика`, pts: `1 балл` },
+      { id: 7, mod: 1, name: `Кодирование графической и звуковой информации`, tool: `Формулы + Python`, pts: `1 балл` },
+      { id: 8, mod: 1, name: `Комбинаторика и подсчёт слов в системе счисления`, tool: `Python itertools`, pts: `1 балл` },
+      { id: 9, mod: 1, name: `Обработка числовой информации в электронных таблицах`, tool: `Excel / Python`, pts: `1 балл` },
+      { id: 10, mod: 1, name: `Поиск слов в текстовом документе`, tool: `Текстовый процессор`, pts: `1 балл` },
+      { id: 11, mod: 1, name: `Вычисление количества информации (пароли, идентификаторы)`, tool: `Формулы + Python`, pts: `1 балл` },
+      { id: 12, mod: 1, name: `Алгоритмы работы со строками для Редактора`, tool: `Python`, pts: `1 балл` },
+      { id: 13, mod: 1, name: `Организация компьютерных сетей и IP-адресация`, tool: `Python ipaddress`, pts: `1 балл` },
+      { id: 14, mod: 1, name: `Позиционные системы счисления`, tool: `Python`, pts: `1 балл` },
+      { id: 15, mod: 1, name: `Истинность логического выражения с параметром`, tool: `Python + аналитика`, pts: `1 балл` },
+      { id: 16, mod: 2, name: `Вычисление рекуррентных выражений`, tool: `Python (lru_cache)`, pts: `1 балл` },
+      { id: 17, mod: 2, name: `Обработка целочисленных последовательностей из файла`, tool: `Python + Автогрейдер`, pts: `1 балл` },
+      { id: 18, mod: 1, name: `Динамическое программирование в таблице (Робот)`, tool: `Excel / Calc`, pts: `1 балл` },
+      { id: 19, mod: 2, name: `Теория игр: первый ход и выигрышная стратегия (шаг 1)`, tool: `Python + дерево`, pts: `1 балл` },
+      { id: 20, mod: 2, name: `Теория игр: выигрыш за два хода (шаг 2)`, tool: `Python + дерево`, pts: `1 балл` },
+      { id: 21, mod: 2, name: `Теория игр: гарантированная победа 1-м или 2-м ходом`, tool: `Python + дерево`, pts: `1 балл` },
+      { id: 22, mod: 1, name: `Многопроцессорные системы и время выполнения процессов`, tool: `Excel / Python`, pts: `1 балл` },
+      { id: 23, mod: 1, name: `Динамический подсчёт количества программ исполнителя`, tool: `Python (рекурсия/ДП)`, pts: `1 балл` },
+      { id: 24, mod: 2, name: `Обработка больших символьных строк из файла`, tool: `Python + Автогрейдер`, pts: `1 балл` },
+      { id: 25, mod: 2, name: `Обработка целых чисел, делители и маски`, tool: `Python + Автогрейдер`, pts: `1 балл` },
+      { id: 26, mod: 3, name: `Обработка целочисленных данных с помощью сортировки`, tool: `Python O(N log N)`, pts: `2 балла` },
+      { id: 27, mod: 3, name: `Проектирование оптимальных алгоритмов (файлы A и B)`, tool: `Python O(N) + стресс-тест`, pts: `2 балла` }
+    ];
+
+    const APP_STATE = {
+      graderMode: `bug`,
+      currentScore: 45,
+      targetScore: 85,
+      selectedKim: 17,
+      selectedTariff: `pack16`,
+      role: `parent`,
+      leadMagnetClaimed: false,
+      bookingSaved: null
+    };
+
+    let graderTimerIds = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    function formatPythonLine(lineText) {
+      const escaped = escapeHtml(lineText);
+      const commentIdx = escaped.indexOf(`#`);
+      let codePart = escaped;
+      let commentPart = ``;
+      if (commentIdx !== -1) {
+        codePart = escaped.slice(0, commentIdx);
+        commentPart = `<span class="tok-cm">${escaped.slice(commentIdx)}</span>`;
+      }
+      codePart = codePart
+        .replace(/'([^']*)'/g, `<span class="tok-str">'$1'</span>`)
+        .replace(/\b(for|in|if|and|or|not|import|def|return)\b/g, `<span class="tok-kw">$1</span>`)
+        .replace(/\b(int|open|max|abs|len|range|zip|print)\b/g, `<span class="tok-fn">$1</span>`)
+        .replace(/\b(\d+)\b/g, `<span class="tok-num">$1</span>`);
+      return codePart + commentPart;
+    }
+
+    function selectGraderMode(mode) {
+      if (!GRADER_MODES[mode]) return;
+      APP_STATE.graderMode = mode;
+
+      const modes = [`bug`, `tle`, `ok`];
+      modes.forEach(function (m) {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        if (btn) btn.classList.toggle(`is-active`, m === mode);
+      });
+
+      const cfg = GRADER_MODES[mode];
+      const codeEl = document.getElementById(`code-display`);
+      if (codeEl) {
+        codeEl.innerHTML = cfg.lines.map(function (ln) {
+          return `<div class="code-line ${ln.type}"><span class="line-num">${ln.n}</span><span>${formatPythonLine(ln.text)}</span></div>`;
+        }).join(``);
+      }
+
+      runGraderSimulation();
+      persistState();
+    }
+
+    function runGraderSimulation() {
+      graderTimerIds.forEach(function (id) { clearTimeout(id); });
+      graderTimerIds = [];
+
+      const cfg = GRADER_MODES[APP_STATE.graderMode];
+      const listEl = document.getElementById(`test-console-list`);
+      const chipEl = document.getElementById(`grader-summary-chip`);
+      const hintBox = document.getElementById(`mentor-hint-box`);
+      const hintTitle = document.getElementById(`mentor-hint-title`);
+      const hintBody = document.getElementById(`mentor-hint-body`);
+
+      if (!listEl || !chipEl || !hintBox || !hintTitle || !hintBody) return;
+
+      chipEl.className = `status-chip`;
+      chipEl.textContent = `Запуск pytest (0/6)...`;
+
+      listEl.innerHTML = cfg.tests.map(function (t, idx) {
+        return `<div id="gtest-${idx}" class="test-item"><span class="mono-num">${t.name}</span><span class="test-badge-wait">RUNNING…</span></div>`;
+      }).join(``);
+
+      cfg.tests.forEach(function (t, idx) {
+        const tid = setTimeout(function () {
+          const row = document.getElementById(`gtest-${idx}`);
+          if (!row) return;
+          row.className = `test-item ${t.cls}`;
+          const badgeCls = t.status === `PASS` ? `test-badge-pass` : (t.status === `TLE` ? `test-badge-tle` : `test-badge-fail`);
+          row.innerHTML = `<span class="mono-num">${t.name}</span><span class="${badgeCls}">${t.status} (${t.time})</span>`;
+
+          if (idx === cfg.tests.length - 1) {
+            chipEl.className = cfg.chipClass;
+            chipEl.textContent = cfg.chipText;
+            hintBox.className = cfg.hintClass;
+            hintTitle.textContent = cfg.hintTitle;
+            hintBody.textContent = cfg.hintBody;
+          }
+        }, 90 * (idx + 1));
+        graderTimerIds.push(tid);
+      });
+    }
+
+    /* Calculator handlers (dedicated slider/preset updates) */
+    function onCurrentScoreChange(val) {
+      const num = Math.max(20, Math.min(85, parseInt(val, 10) || 45));
+      APP_STATE.currentScore = num;
+      const slider = document.getElementById(`slider-current`);
+      if (slider) slider.value = String(num);
+      updateCalculatorUI();
+      persistState();
+    }
+
+    function onTargetScoreChange(val, syncSlider) {
+      const num = Math.max(60, Math.min(100, parseInt(val, 10) || 85));
+      APP_STATE.targetScore = num;
+      const slider = document.getElementById(`slider-target`);
+      if (slider && (syncSlider || slider.value !== String(num))) {
+        slider.value = String(num);
+      }
+      updateCalculatorUI();
+      persistState();
+    }
+
+    function applyScorePreset(cur, tgt) {
+      APP_STATE.currentScore = cur;
+      APP_STATE.targetScore = tgt;
+      const sCur = document.getElementById(`slider-current`);
+      const sTgt = document.getElementById(`slider-target`);
+      if (sCur) sCur.value = String(cur);
+      if (sTgt) sTgt.value = String(tgt);
+      updateCalculatorUI();
+      persistState();
+    }
+
+    function updateCalculatorUI() {
+      const cur = APP_STATE.currentScore;
+      const tgt = APP_STATE.targetScore;
+      const readoutCur = document.getElementById(`readout-current`);
+      const readoutTgt = document.getElementById(`readout-target`);
+      if (readoutCur) readoutCur.textContent = `${cur} б.`;
+      if (readoutTgt) readoutTgt.textContent = `${tgt} б.`;
+
+      const effectiveTarget = Math.max(cur + 5, tgt);
+      const gap = Math.max(0, effectiveTarget - cur);
+
+      // Pedagogical model: ~1 lesson per 1.25 points at mid range, more for 85-100 band
+      const highBandBonus = effectiveTarget >= 90 ? Math.round((effectiveTarget - 85) * 0.55) : 0;
+      const lessons = Math.max(8, Math.round(gap * 0.72 + highBandBonus));
+      const weeks = Math.ceil(lessons / 2);
+      const months = (weeks / 4.3).toFixed(1);
+      const mocks = Math.max(2, Math.ceil(weeks / 3));
+
+      const kpiLessons = document.getElementById(`kpi-lessons`);
+      const kpiDuration = document.getElementById(`kpi-duration`);
+      const kpiMocks = document.getElementById(`kpi-mocks`);
+      const kpiDelta = document.getElementById(`kpi-delta-pts`);
+      const kpiTier = document.getElementById(`kpi-target-tier`);
+      const focusText = document.getElementById(`calc-focus-text`);
+      const recTitle = document.getElementById(`calc-rec-title`);
+      const chartNote = document.getElementById(`chart-checkpoint-note`);
+
+      if (kpiLessons) kpiLessons.textContent = String(lessons);
+      if (kpiDuration) kpiDuration.textContent = `~${months} мес. (${weeks} нед.)`;
+      if (kpiMocks) kpiMocks.textContent = String(mocks);
+      if (kpiDelta) kpiDelta.textContent = tgt <= cur ? `Закрепление` : `+${tgt - cur} б.`;
+      if (kpiTier) kpiTier.textContent = tgt >= 90 ? `Топ-вузы 90+` : `Уровень ${tgt}+`;
+
+      if (focusText) {
+        if (cur < 45) {
+          focusText.textContent = `Модуль 1 (№1–15, логика и базовый Python) → Модуль 2 (№17, №19–21, №24–25) с отработкой ошибок в Автогрейдере.`;
+        } else if (cur < 70) {
+          focusText.textContent = `Закрытие пробелов в №13–15, теория игр (№19–21) и системная практика программирования №24, №25, №26.`;
+        } else {
+          focusText.textContent = `Оптимальные алгоритмы №26 и №27 (файл B), стресс-тестирование в Автогрейдере и тренировка безошибочности на №1–23.`;
+        }
+      }
+
+      if (recTitle) {
+        if (lessons <= 10) {
+          recTitle.textContent = `Пакет «8 уроков» (2 000 ₽/урок, экономия 2 400 ₽) или «16 уроков» с запасом`;
+        } else {
+          recTitle.textContent = `Пакет «16 уроков» — 1 800 ₽/урок (максимальная экономия 8 000 ₽)`;
+        }
+      }
+      if (chartNote) {
+        chartNote.textContent = `${mocks} пробника каждые 3 нед.`;
+      }
+
+      renderTrajectorySVG(cur, effectiveTarget, mocks);
+    }
+
+    function renderTrajectorySVG(cur, tgt, mocks) {
+      const svg = document.getElementById(`trajectory-svg`);
+      if (!svg) return;
+
+      const W = 540;
+      const H = 165;
+      const padL = 36;
+      const padR = 26;
+      const padT = 18;
+      const padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      function mapY(score) {
+        const clamped = Math.max(15, Math.min(100, score));
+        return padT + plotH - ((clamped - 15) / 85) * plotH;
+      }
+
+      const gridLines = [30, 50, 70, 90].map(function (sc) {
+        const y = mapY(sc).toFixed(1);
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1"/>` +
+               `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">${sc}</text>`;
+      }).join(``);
+
+      const ptsCount = Math.min(8, Math.max(3, mocks + 1));
+      const coords = [];
+      for (let i = 0; i < ptsCount; i++) {
+        const t = i / (ptsCount - 1);
+        // Slightly front-loaded curve (fast gain from fixing Module 1 bugs, then steady climb)
+        const eased = 1 - Math.pow(1 - t, 1.45);
+        const val = Math.round(cur + (tgt - cur) * eased);
+        const x = padL + t * plotW;
+        const y = mapY(val);
+        coords.push({ x: x, y: y, val: val, label: i === 0 ? `Старт` : `П${i}` });
+      }
+
+      const pathD = coords.map(function (p, i) {
+        return (i === 0 ? `M` : `L`) + p.x.toFixed(1) + ` ` + p.y.toFixed(1);
+      }).join(` `);
+
+      const areaD = pathD + ` L${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      // Baseline dashed flat line (without system)
+      const baseEndVal = Math.min(100, cur + Math.round((tgt - cur) * 0.35));
+      const baseLine = `<line x1="${padL}" y1="${mapY(cur).toFixed(1)}" x2="${W - padR}" y2="${mapY(baseEndVal).toFixed(1)}" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+
+      const dots = coords.map(function (p, i) {
+        const isEdge = i === 0 || i === coords.length - 1;
+        const r = isEdge ? 5 : 3.5;
+        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"/>` +
+               `<text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" fill="${isEdge ? `var(--on-surface)` : `var(--on-surface-variant)`}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="${isEdge ? `700` : `500`}">${p.val}</text>` +
+               `<text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="9">${p.label}</text>`;
+      }).join(``);
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="trajGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        ${baseLine}
+        <path d="${areaD}" fill="url(#trajGrad)"/>
+        <path d="${pathD}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${dots}
+      `;
+    }
+
+    function selectRecommendedTariff() {
+      chooseTariff(`pack16`, true);
+    }
+
+    /* KIM 1-27 Explorer */
+    function renderKimGrid() {
+      const grid = document.getElementById(`kim-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = KIM_TASKS.map(function (t) {
+        const modCls = t.mod === 2 ? `mod-2` : (t.mod === 3 ? `mod-3` : ``);
+        const selCls = t.id === APP_STATE.selectedKim ? `is-selected` : ``;
+        const numStr = t.id < 10 ? `0${t.id}` : String(t.id);
+        return `<button type="button" class="kim-cell ${modCls} ${selCls}" onclick="selectKimTask(${t.id})" aria-label="Задача ${t.id}">${numStr}</button>`;
+      }).join(``);
+
+      updateKimDetail();
+    }
+
+    function selectKimTask(id) {
+      APP_STATE.selectedKim = id;
+      renderKimGrid();
+
+      const task = KIM_TASKS.find(function (t) { return t.id === id; });
+      [1, 2, 3].forEach(function (m) {
+        const card = document.getElementById(`module-card-${m}`);
+        if (card) card.classList.toggle(`is-highlighted`, Boolean(task && task.mod === m));
+      });
+    }
+
+    function updateKimDetail() {
+      const bar = document.getElementById(`kim-detail-bar`);
+      const task = KIM_TASKS.find(function (t) { return t.id === APP_STATE.selectedKim; });
+      if (!bar || !task) return;
+
+      bar.innerHTML = `
+        <div>
+          <span class="status-chip" style="margin-right: var(--space-sm);">Задача №${task.id}</span>
+          <strong>${task.name}</strong>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+          <span class="data-label">Инструмент: <strong style="color:var(--on-surface);">${task.tool}</strong></span>
+          <span class="data-label">• Модуль ${task.mod}</span>
+          <span class="status-chip is-amber">${task.pts}</span>
+        </div>
+      `;
+    }
+
+    /* Tariff selection */
+    function chooseTariff(tariffKey, skipScroll) {
+      APP_STATE.selectedTariff = tariffKey;
+      const selectEl = document.getElementById(`input-tariff`);
+      if (selectEl) selectEl.value = tariffKey;
+      persistState();
+      if (!skipScroll) {
+        const bookingSection = document.getElementById(`booking`);
+        if (bookingSection) bookingSection.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    function focusBooking(mode) {
+      if (mode === `diag`) {
+        const nameInput = document.getElementById(`input-name`);
+        setTimeout(function () {
+          if (nameInput) nameInput.focus();
+        }, 350);
+      }
+    }
+
+    /* Telegram Lead Magnet */
+    function highlightLeadMagnet() {
+      const box = document.getElementById(`telegram-magnet`);
+      if (box) {
+        box.style.borderColor = `var(--primary)`;
+      }
+    }
+
+    function claimTelegramMagnet() {
+      const log = document.getElementById(`tg-chat-log`);
+      const btn = document.getElementById(`tg-claim-btn`);
+      if (!log || !btn) return;
+
+      APP_STATE.leadMagnetClaimed = true;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="check" width="18" height="18" aria-hidden="true"></i><span>Сборник выдан и сохранён</span>`;
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+
+      log.innerHTML = `
+        <div class="tg-msg is-bot">
+          Привет! Я бот-приёмная курса Сергея Шевцова. Нажмите кнопку ниже, чтобы забрать сборник <strong>«50 задач ЕГЭ с разборами»</strong> и шпаргалку по Python для задач №17, №24–27.
+        </div>
+        <div class="tg-msg is-user">Хочу получить 50 задач ЕГЭ с разборами</div>
+        <div class="tg-msg is-bot">
+          Готово! Сформировал памятку <strong>«50_zadach_ege_shevtsov.txt»</strong> со структурой КИМ 1–27, чек-листом частых ловушек Python и примером стресс-теста. Также оригинал PDF доступен в боте <strong>@shevtsov_ege_bot</strong> по команде <code>/start</code>.
+        </div>
+      `;
+
+      const guideContent = [
+        `АВТОРСКАЯ МЕТОДИКА СЕРГЕЯ ШЕВЦОВА x АВТОГРЕЙДЕР`,
+        `Памятка к сборнику «50 задач ЕГЭ с разборами (КИМ 1-27)»`,
+        `===========================================================`,
+        ``,
+        `1. КАРТА БЫСТРОГО НАБОРА 80+ БАЛЛОВ:`,
+        `- Задачи 1-15, 22, 23 (Модуль 1): база 65-72 балла.`,
+        `- Задачи 16-21, 24, 25 (Модуль 2): уровень 80-88 баллов.`,
+        `- Задачи 26, 27 (Модуль 3): уровень 90-100 баллов.`,
+        ``,
+        `2. ТОП-5 ЛОВУШЕК PYTHON НА ЕГЭ:`,
+        `[1] Отрицательные остатки в №17: всегда пишите abs(x) % 10 == 3.`,
+        `[2] Глубина рекурсии в №16/23: sys.setrecursionlimit(10000) + lru_cache.`,
+        `[3] Маски в №25: используйте fnmatch(str(x), '12*3?4').`,
+        `[4] Кодировка и пробелы в №24: open('24.txt').read().strip().`,
+        `[5] Сложность O(N^2) в №27B: проверяйте 100 000+ чисел заранее.`,
+        ``,
+        `Для получения полной PDF-версии напишите /start в Telegram: @shevtsov_ege_bot`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: guideContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `50_zadach_ege_shevtsov.txt`
+        });
+      }
+      persistState();
+    }
+
+    function copyTelegramHandle() {
+      const btn = document.getElementById(`copy-tg-btn`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(`@shevtsov_ege_bot`).catch(function () {});
+      }
+      if (btn) {
+        btn.textContent = `Скопировано!`;
+        setTimeout(function () {
+          btn.textContent = `Скопировать @username`;
+        }, 1800);
+      }
+    }
+
+    /* Role & Booking Form */
+    function setBookingRole(role) {
+      APP_STATE.role = role;
+      const btnParent = document.getElementById(`role-btn-parent`);
+      const btnStudent = document.getElementById(`role-btn-student`);
+      const labelName = document.getElementById(`label-name`);
+      const inputName = document.getElementById(`input-name`);
+      const labelLevel = document.getElementById(`label-level`);
+      const labelContact = document.getElementById(`label-contact`);
+      const helperNote = document.getElementById(`role-helper-note`);
+
+      if (btnParent) btnParent.classList.toggle(`is-active`, role === `parent`);
+      if (btnStudent) btnStudent.classList.toggle(`is-active`, role === `student`);
+
+      if (role === `parent`) {
+        if (labelName) labelName.textContent = `Имя родителя (и имя ученика)`;
+        if (inputName) inputName.placeholder = `Например: Елена, сын Максим`;
+        if (labelLevel) labelLevel.textContent = `Текущий уровень ребёнка`;
+        if (labelContact) labelContact.textContent = `Телефон или Telegram родителя`;
+        if (helperNote) helperNote.textContent = `Для родителей: после диагностики направим письменный разбор уровня ребёнка и прогноз баллов. Автоматические напоминания придут за 24 ч и за 1 ч до созвона.`;
+      } else {
+        if (labelName) labelName.textContent = `Твоё имя`;
+        if (inputName) inputName.placeholder = `Например: Максим`;
+        if (labelLevel) labelLevel.textContent = `Твой текущий балл по пробникам`;
+        if (labelContact) labelContact.textContent = `Твой Telegram для доступа к Автогрейдеру`;
+        if (helperNote) helperNote.textContent = `Для учеников: сразу на диагностике разберём 2–3 задачи из реального КИМ, проверим код в Автогрейдере и наметим план выхода на 80+.`;
+      }
+      persistState();
+    }
+
+    function submitBookingForm(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById(`input-name`);
+      const gradeEl = document.getElementById(`input-grade`);
+      const levelEl = document.getElementById(`input-level`);
+      const tariffEl = document.getElementById(`input-tariff`);
+      const timeEl = document.getElementById(`input-time`);
+      const contactEl = document.getElementById(`input-contact`);
+      const errName = document.getElementById(`err-name`);
+      const errContact = document.getElementById(`err-contact`);
+
+      if (!nameEl || !contactEl || !errName || !errContact) return;
+
+      const nameVal = nameEl.value.trim();
+      const contactVal = contactEl.value.trim();
+      let valid = true;
+
+      if (nameVal.length < 2) {
+        errName.textContent = `Укажите имя (минимум 2 символа).`;
+        valid = false;
+      } else {
+        errName.textContent = ``;
+      }
+
+      if (contactVal.length < 4) {
+        errContact.textContent = `Укажите @username в Telegram или номер телефона для ссылки на урок.`;
+        valid = false;
+      } else {
+        errContact.textContent = ``;
+      }
+
+      if (!valid) return;
+
+      const tariffLabels = {
+        pack16: `Пакет 16 уроков (1 800 ₽/урок)`,
+        pack8: `Пакет 8 уроков (2 000 ₽/урок)`,
+        single: `Разовое занятие (2 300 ₽)`
+      };
+
+      const tariffKey = tariffEl ? tariffEl.value : `pack16`;
+      APP_STATE.bookingSaved = {
+        role: APP_STATE.role,
+        name: nameVal,
+        grade: gradeEl ? gradeEl.value : `11 класс`,
+        level: levelEl ? levelEl.value : `Базовый`,
+        tariffLabel: tariffLabels[tariffKey] || tariffLabels.pack16,
+        time: timeEl ? timeEl.value : `Будни 16:00–20:00 МСК`,
+        contact: contactVal
+      };
+
+      renderBookingResult();
+      persistState();
+    }
+
+    function renderBookingResult() {
+      const form = document.getElementById(`booking-form`);
+      const box = document.getElementById(`booking-success`);
+      const roleBadge = document.getElementById(`saved-role-badge`);
+      const summary = document.getElementById(`saved-summary-text`);
+
+      if (!form || !box || !roleBadge || !summary) return;
+
+      if (APP_STATE.bookingSaved) {
+        const b = APP_STATE.bookingSaved;
+        form.style.display = `none`;
+        box.style.display = `flex`;
+        roleBadge.textContent = b.role === `parent` ? `Роль: Родитель` : `Роль: Ученик`;
+        summary.textContent = `${b.name} (${b.grade}, уровень «${b.level}»). Ориентир: ${b.tariffLabel}. Удобное время: ${b.time}. Контакт: ${b.contact}.`;
+      } else {
+        form.style.display = `block`;
+        box.style.display = `none`;
+      }
+    }
+
+    function resetBookingForm() {
+      APP_STATE.bookingSaved = null;
+      renderBookingResult();
+      persistState();
+    }
+
+    /* State Persistence via notebookAppApi */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            graderMode: APP_STATE.graderMode,
+            currentScore: APP_STATE.currentScore,
+            targetScore: APP_STATE.targetScore,
+            selectedKim: APP_STATE.selectedKim,
+            selectedTariff: APP_STATE.selectedTariff,
+            role: APP_STATE.role,
+            leadMagnetClaimed: APP_STATE.leadMagnetClaimed,
+            bookingSaved: APP_STATE.bookingSaved
+          });
+        } catch (err) {
+          /* Ignore transient storage failure */
+        }
+      }
+    }
+
+    function setupScrollReveal() {
+      const nodes = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        nodes.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (el) { obs.observe(el); });
+    }
+
+    async function initArtifact() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.graderMode && GRADER_MODES[saved.graderMode]) APP_STATE.graderMode = saved.graderMode;
+            if (typeof saved.currentScore === `number`) APP_STATE.currentScore = saved.currentScore;
+            if (typeof saved.targetScore === `number`) APP_STATE.targetScore = saved.targetScore;
+            if (typeof saved.selectedKim === `number`) APP_STATE.selectedKim = saved.selectedKim;
+            if (typeof saved.selectedTariff === `string`) APP_STATE.selectedTariff = saved.selectedTariff;
+            if (saved.role === `parent` || saved.role === `student`) APP_STATE.role = saved.role;
+            if (typeof saved.leadMagnetClaimed === `boolean`) APP_STATE.leadMagnetClaimed = saved.leadMagnetClaimed;
+            if (saved.bookingSaved) APP_STATE.bookingSaved = saved.bookingSaved;
+          }
+        } catch (err) {
+          /* Fallback to defaults */
+        }
+      }
+
+      const sCur = document.getElementById(`slider-current`);
+      const sTgt = document.getElementById(`slider-target`);
+      if (sCur) sCur.value = String(APP_STATE.currentScore);
+      if (sTgt) sTgt.value = String(APP_STATE.targetScore);
+
+      selectGraderMode(APP_STATE.graderMode);
+      updateCalculatorUI();
+      renderKimGrid();
+      chooseTariff(APP_STATE.selectedTariff, true);
+      setBookingRole(APP_STATE.role);
+      renderBookingResult();
+
+      if (APP_STATE.leadMagnetClaimed) {
+        const log = document.getElementById(`tg-chat-log`);
+        const btn = document.getElementById(`tg-claim-btn`);
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = `<i data-lucide="check" width="18" height="18" aria-hidden="true"></i><span>Сборник выдан и сохранён</span>`;
+        }
+        if (log) {
+          log.innerHTML = `
+            <div class="tg-msg is-user">Хочу получить 50 задач ЕГЭ с разборами</div>
+            <div class="tg-msg is-bot">Сборник <strong>«50 задач ЕГЭ с разборами»</strong> уже сохранён в вашей сессии. Дополнительно PDF доступен в @shevtsov_ege_bot.</div>
+          `;
+        }
+      }
+
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initArtifact);
+  </script>
+</body>
+</html>
